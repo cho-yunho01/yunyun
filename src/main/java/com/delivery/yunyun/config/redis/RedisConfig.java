@@ -1,4 +1,4 @@
-package com.delivery.yunyun.config.websocket;
+package com.delivery.yunyun.config.redis;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
