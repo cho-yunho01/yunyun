@@ -58,6 +58,8 @@ public class CustomerController {
 
     // 6. 가맹점과 1대1대화 기능 추가
 
+    // 7. 가게 찜하기
+
 
     // 테스트
     @GetMapping("/id")
