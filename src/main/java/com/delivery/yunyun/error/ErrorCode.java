@@ -107,6 +107,19 @@ public enum ErrorCode {
             HttpStatus.BAD_REQUEST,
             "EVENT_004",
             "현재 참여할 수 없는 이벤트입니다."
+    ),
+
+    // 가게 찜하기
+    ALREADY_FAVORITE_STORE(
+            HttpStatus.CONFLICT,
+            "FAVORITE_001",
+            "이미 찜한 가게입니다."
+    ),
+
+    FAVORITE_STORE_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "FAVORITE_002",
+            "찜한 가게를 찾을 수 없습니다."
     );
 
 

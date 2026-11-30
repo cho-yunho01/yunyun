@@ -6,11 +6,14 @@ import com.delivery.yunyun.dto.request.customer.CustomerRequest;
 import com.delivery.yunyun.dto.request.customer.UpdateCustomerRequest;
 import com.delivery.yunyun.dto.response.customer.CustomerInfoResponse;
 import com.delivery.yunyun.dto.response.LoginResponse;
+import com.delivery.yunyun.dto.response.store.StoreResponse;
 import com.delivery.yunyun.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/customer")
@@ -59,6 +62,23 @@ public class CustomerController {
     // 6. 가맹점과 1대1대화 기능 추가
 
     // 7. 가게 찜하기
+    @PostMapping("/favorite/{storeId}")
+    public ResponseEntity<Void> addFavoriteStore(@AuthenticationPrincipal Customer customer, @PathVariable Long storeId){
+        customerService.addFavoriteStore(customer, storeId);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/favorite/{storeId}")
+    public ResponseEntity<Void> deleteFavoriteStore(@AuthenticationPrincipal Customer customer, @PathVariable Long storeId){
+        customerService.deleteFavoriteStore(customer, storeId);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/favorite")
+    public ResponseEntity<List<StoreResponse>> getFavoriteStores(@AuthenticationPrincipal Customer customer){
+        List<StoreResponse> favoriteStores = customerService.getFavoriteStores(customer);
+        return ResponseEntity.ok(favoriteStores);
+    }
 
 
     // 테스트
