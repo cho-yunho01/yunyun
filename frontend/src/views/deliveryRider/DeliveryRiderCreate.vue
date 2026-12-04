@@ -1,6 +1,6 @@
 <script setup>
 import api from '@/api/axios';
-import { reactive } from 'vue';
+import { reactive,ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Action from '@/components/common/Action.vue';
 
@@ -32,39 +32,85 @@ const request = async(data) => {
 </script>
 
 <template>
-    <div class = "body">
-        <div class = "data-box">
-            <div class = "input-label">
-                아이디를 입력하시오.
-            </div>
-            <input type = "text" v-model="deliveryRider.userId" class = "input-field" />
-        </div>
-        <div class = "data-box">
-            <div class = "input-label">
-                비밀번호를 입력하시오.
-            </div>
-            <input type = "text" v-model="deliveryRider.password" class = "input-field" />
-        </div>
-        <div class = "data-box">
-            <div class = "input-label">
-                이름을 입력하시오.
-            </div>
-            <input type = "text" v-model="deliveryRider.name" class = "input-field" />
-        </div>
-        <div class = "data-box">
-            <div class = "input-label">
-                휴대폰번호를 입력하시오.
-            </div>
-            <input type = "text" v-model="deliveryRider.phoneNumber" class = "input-field" />
-        </div>
+    <div class = "border">
+        <div class = "box">
 
-        <button @click="ActionView = true">생성</button>
+            <div class = "header">
+                <h2>회원가입</h2>
+            </div>
 
-        <div v-if="ActionView">
-            <Action :message="message"
-            :resultTrue = "resultTrue"
-            :resultFalse="resultFalse"
-            @result="request"/>
+            <div class = "body">
+                <div class = "data-box">
+                    <div class = "input-label">
+                        아이디
+                    </div>
+                    <input type = "text" v-model="deliveryRider.userId" class = "input-field" />
+                </div>
+                <div class = "data-box">
+                    <div class = "input-label">
+                        비밀번호
+                    </div>
+                    <input type = "text" v-model="deliveryRider.password" class = "input-field" />
+                </div>
+                <div class = "data-box">
+                    <div class = "input-label">
+                        이름
+                    </div>
+                    <input type = "text" v-model="deliveryRider.name" class = "input-field" />
+                </div>
+                <div class = "data-box">
+                    <div class = "input-label">
+                        휴대폰번호
+                    </div>
+                    <input type = "text" v-model="deliveryRider.phoneNumber" class = "input-field" />
+                </div>
+
+                <button @click="ActionView = true">생성</button>
+
+                <div v-if="ActionView">
+                    <Action :message="message"
+                    :resultTrue = "resultTrue"
+                    :resultFalse="resultFalse"
+                    @result="request"/>
+                </div>
+            </div>
+
         </div>
     </div>
 </template>
+
+<style scoped>
+.border {
+    border: 2px black solid;
+    width: 500px;
+    max-width: 90%;
+    margin: 20px auto;
+
+    display: flex;
+    flex-direction: column;
+}
+.box{
+    /* border : 2px black solid; */
+    margin : 50px;
+    display : flex;
+    flex-direction: column;
+}
+.header {
+
+}
+
+.body{
+
+}
+
+.data-box{
+    
+}
+
+.input-label{
+
+}
+.input-field{
+
+}
+</style>

@@ -32,7 +32,7 @@ const userType = ref('customer');
     <div v-else-if = "userType === 'owner'">
         <OwnerCreate />
     </div>
-    <div>
+    <div v-else>
         <DeliveryRiderCreate />
     </div>
 
