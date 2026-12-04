@@ -65,13 +65,15 @@ const request = async(data) => {
                     <input type = "text" v-model="deliveryRider.phoneNumber" class = "input-field" />
                 </div>
 
-                <button @click="ActionView = true">생성</button>
+                <button @click="ActionView = true" class = "accept">생성</button>
 
-                <div v-if="ActionView">
-                    <Action :message="message"
-                    :resultTrue = "resultTrue"
-                    :resultFalse="resultFalse"
-                    @result="request"/>
+                <div v-if="ActionView" class = "modal-overlay">
+                    <div class = "modal-content">
+                        <Action :message="message"
+                        :resultTrue = "resultTrue"
+                        :resultFalse="resultFalse"
+                        @result="request"/>
+                    </div>
                 </div>
             </div>
 
@@ -88,12 +90,15 @@ const request = async(data) => {
 
     display: flex;
     flex-direction: column;
+
+    position: relative;
 }
 .box{
-    /* border : 2px black solid; */
+    /* border : 2px blue solid; */
     margin : 50px;
     display : flex;
     flex-direction: column;
+
 }
 .header {
 
@@ -104,13 +109,47 @@ const request = async(data) => {
 }
 
 .data-box{
-    
+    padding-bottom: 10px;
 }
 
 .input-label{
 
 }
 .input-field{
+    width: 90%;
+    height: 20px;
+    box-sizing: box;
 
+}
+.accept{
+    position: absolute;
+    right : 20px;
+    bottom: 20px;
+
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+
+    min-width: 250px;
 }
 </style>
