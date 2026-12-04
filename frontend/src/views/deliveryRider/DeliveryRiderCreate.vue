@@ -121,12 +121,6 @@ const request = async(data) => {
     box-sizing: box;
 
 }
-.accept{
-    position: absolute;
-    right : 20px;
-    bottom: 20px;
-
-}
 
 .modal-overlay {
     position: fixed;
@@ -151,5 +145,34 @@ const request = async(data) => {
     border-radius: 10px;
 
     min-width: 250px;
+}
+
+.accept {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+
+    padding: 10px 25px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.accept:hover {
+    background-color: #1d4ed8;
+}
+
+.accept:active {
+    transform: scale(0.95);
 }
 </style>
