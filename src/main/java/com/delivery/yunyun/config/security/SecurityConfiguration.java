@@ -29,14 +29,23 @@ public class SecurityConfiguration {
 
                 .authorizeHttpRequests(authorize ->
                        authorize
+                               // 사용자 로그인
                               .requestMatchers("/api/customer/login").permitAll()
                                .requestMatchers("/api/owner/login").permitAll()
+                               .requestMatchers("/api/delivery/login").permitAll()
+
+                               // 회원가입
                                .requestMatchers("/api/create").permitAll()
+
                                .requestMatchers("/api/customer/create").permitAll()
                                .requestMatchers("/api/owner/create").permitAll()
                                .requestMatchers("/api/delivery/create").permitAll()
+
+                               // 홈화면
                                .requestMatchers("/api/owner/home").permitAll()
                                .requestMatchers("/api/customer/home").permitAll()
+                               .requestMatchers("/api/delivery/home").permitAll()
+
                                .requestMatchers("/ws/order/**").permitAll()
 
                                // 프론트로 막아두긴 했지만 나중에 고치기

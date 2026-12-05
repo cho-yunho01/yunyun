@@ -15,6 +15,7 @@ import CustomerOrderStatus from '@/views/customer/CustomerOrderStatus.vue'
 import Event from '@/views/event/Event.vue'
 import Coupon from '@/views/coupon/coupon.vue'
 import CustomerEvent from '@/views/customer/CustomerEvent.vue'
+import DeliveryHome from '@/views/deliveryRider/DeliveryHome.vue'
 
 const router = createRouter({
     history : createWebHistory(),
@@ -35,6 +36,9 @@ const router = createRouter({
 
         // 오너 홈화면
         {path: "/owner/home", component: OwnerHome},
+
+        // 배달원 홈화면
+        {path: "/delivery/home", component: DeliveryHome},
 
         // 사용자 회원가입
         {path : "/api/create", component: UserCreate},
@@ -75,7 +79,7 @@ router.beforeEach((to, from, next) => {
     const token = localStorage.getItem('accessToken');
     
     // 2. 로그인이 필요 없는 페이지(로그인 화면, 회원가입 등) 주소 목록
-    const publicPages = ['/', '/customer/home','/owner/home', '/api/create']; 
+    const publicPages = ['/', '/customer/home','/owner/home', '/delivery/home', '/api/create']; 
 
     // 3. 지금 가려는 곳이 로그인이 필요한 페이지인지 확인
     const authRequired = !publicPages.includes(to.path);

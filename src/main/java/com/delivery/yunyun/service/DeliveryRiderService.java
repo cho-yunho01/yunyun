@@ -16,6 +16,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+
 @Service
 @AllArgsConstructor
 public class DeliveryRiderService {
@@ -67,9 +69,10 @@ public class DeliveryRiderService {
     public void deliveryCreate(CreateDeliveryRiderRequest request) {
         DeliveryRider rider = DeliveryRider.builder()
                 .userId(request.userId())
-                .password(request.password())
+                .password(passwordEncoder.encode(request.password()))
                 .name(request.name())
                 .phoneNumber(request.phoneNumber())
+                .roles(Collections.singletonList("ROLE_DELIVERY"))
                 .build();
         deliveryRiderRepository.save(rider);
     }

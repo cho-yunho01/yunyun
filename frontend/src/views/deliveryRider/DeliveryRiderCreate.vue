@@ -24,6 +24,7 @@ const request = async(data) => {
     if(data){
         await api.post(url,deliveryRider);
         router.push("/")
+        ActionView.value = false;
     }
     else{
 
