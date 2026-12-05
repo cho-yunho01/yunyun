@@ -1,19 +1,19 @@
 package com.delivery.yunyun.service;
 
+import com.delivery.yunyun.config.security.JwtTokenProvider;
 import com.delivery.yunyun.domain.DeliveryRider;
 import com.delivery.yunyun.domain.Order;
 import com.delivery.yunyun.domain.OrderStatus;
 import com.delivery.yunyun.domain.RiderStatus;
-import com.delivery.yunyun.dto.request.deliveryRider.CreateDeliveryRiderRequest;
-import com.delivery.yunyun.dto.request.deliveryRider.DeliverStatusRequest;
-import com.delivery.yunyun.dto.request.deliveryRider.DeliveryRequest;
-import com.delivery.yunyun.dto.request.deliveryRider.UpdateDeliveryRiderRequest;
+import com.delivery.yunyun.dto.request.deliveryRider.*;
+import com.delivery.yunyun.dto.response.LoginResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.RiderInfoResponse;
 import com.delivery.yunyun.error.CustomException;
 import com.delivery.yunyun.error.ErrorCode;
 import com.delivery.yunyun.repository.DeliveryRiderRepository;
 import com.delivery.yunyun.repository.OrderRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,6 +21,8 @@ import org.springframework.stereotype.Service;
 public class DeliveryRiderService {
     private final DeliveryRiderRepository deliveryRiderRepository;
     private final OrderRepository orderRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtTokenProvider jwtTokenProvider;
 
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
@@ -92,6 +94,19 @@ public class DeliveryRiderService {
                 .userId(rider.getUserId())
                 .phoneNumber(rider.getPhoneNumber())
                 .status(String.valueOf(rider.getStatus()))
+                .build();
+    }
+
+    public LoginResponse login(DeliveryRiderLoginRequest request) {
+        DeliveryRider rider = deliveryRiderRepository.findByUserId(request.userId())
+                .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
+
+        if(!passwordEncoder.matches(request.password(), rider.getPassword())){
+            throw new CustomException(ErrorCode.INVALID_PASSWORD); // 패스워드 일치 오류
+        }
+        return LoginResponse.builder()
+                .id(rider.getId())
+                .token(jwtTokenProvider.createToken(request.userId(), rider.getRoles()))
                 .build();
     }
 }

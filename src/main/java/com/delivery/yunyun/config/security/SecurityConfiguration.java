@@ -34,6 +34,7 @@ public class SecurityConfiguration {
                                .requestMatchers("/api/create").permitAll()
                                .requestMatchers("/api/customer/create").permitAll()
                                .requestMatchers("/api/owner/create").permitAll()
+                               .requestMatchers("/api/delivery/create").permitAll()
                                .requestMatchers("/api/owner/home").permitAll()
                                .requestMatchers("/api/customer/home").permitAll()
                                .requestMatchers("/ws/order/**").permitAll()

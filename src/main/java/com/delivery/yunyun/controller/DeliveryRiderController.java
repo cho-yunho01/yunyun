@@ -1,10 +1,8 @@
 package com.delivery.yunyun.controller;
 
 import com.delivery.yunyun.domain.DeliveryRider;
-import com.delivery.yunyun.dto.request.deliveryRider.CreateDeliveryRiderRequest;
-import com.delivery.yunyun.dto.request.deliveryRider.DeliverStatusRequest;
-import com.delivery.yunyun.dto.request.deliveryRider.DeliveryRequest;
-import com.delivery.yunyun.dto.request.deliveryRider.UpdateDeliveryRiderRequest;
+import com.delivery.yunyun.dto.request.deliveryRider.*;
+import com.delivery.yunyun.dto.response.LoginResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.RiderInfoResponse;
 import com.delivery.yunyun.service.DeliveryRiderService;
 import lombok.AllArgsConstructor;
@@ -55,5 +53,12 @@ public class DeliveryRiderController {
     private ResponseEntity<Void> deliveryDelete(@AuthenticationPrincipal DeliveryRider deliveryRider){
         deliveryRiderService.deliveryDelete(deliveryRider);
         return ResponseEntity.ok().build();
+    }
+
+    // 7. 배달원 로그인
+    @PostMapping("/login")
+    private ResponseEntity<LoginResponse> login(@RequestBody DeliveryRiderLoginRequest request){
+        LoginResponse loginResponse = deliveryRiderService.login(request);
+        return ResponseEntity.ok(loginResponse);
     }
 }
