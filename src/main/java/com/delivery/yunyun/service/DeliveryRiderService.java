@@ -13,10 +13,12 @@ import com.delivery.yunyun.error.ErrorCode;
 import com.delivery.yunyun.repository.DeliveryRiderRepository;
 import com.delivery.yunyun.repository.OrderRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -25,6 +27,7 @@ public class DeliveryRiderService {
     private final OrderRepository orderRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
+    private final SimpMessagingTemplate simpMessagingTemplate;
 
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
@@ -111,5 +114,12 @@ public class DeliveryRiderService {
                 .id(rider.getId())
                 .token(jwtTokenProvider.createToken(request.userId(), rider.getRoles()))
                 .build();
+    }
+
+    public void sendMessage(Long orderId){
+        List<DeliveryRider> riderList = deliveryRiderRepository.findAllByStatus(RiderStatus.AVAILABLE);
+        riderList.stream()
+                .forEach(rider ->
+                        simpMessagingTemplate.convertAndSend("/topic/delivery"+rider.getId(), orderId));
     }
 }

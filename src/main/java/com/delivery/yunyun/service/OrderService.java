@@ -24,6 +24,7 @@ public class OrderService {
     private final StoreRepository storeRepository;
     private final MenuRepository menuRepository;
     private final CustomerRepository customerRepository;
+    private final DeliveryRiderService deliveryRiderService;
 
     public void createOrder(Customer customer, OrderItemListRequest request) {
         System.out.println("OrderItemListRequest의 값: "+request);
@@ -132,6 +133,9 @@ public class OrderService {
                         .status("ACCEPT")
                         .build()
         );
+
+        // 배달원에게 전송
+        deliveryRiderService.sendMessage(orderId);
 
     }
 

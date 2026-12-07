@@ -2,8 +2,35 @@
 import api from '@/api/axios';
 import LogOut from '@/components/common/LogOut.vue';
 import { ref,watch } from 'vue';
+import { Client } from '@stomp/stompjs';
+import { onMounted, onUnmounted } from 'vue';
+import SockJS from 'sockjs-client';
 
 const deliveryStatus = ref('INACTIVE');
+const id = localStorage.getItem("id");
+let stompClient = null;
+
+onMounted(() => {
+    stompClient = new Client({
+        webSocketFactory: () => {
+            return new SockJS("http://localhost:8000/ws/delivery")
+        },
+        onConnect: () => {
+            console.log("WebSocket 연결 성공");
+
+            stompClient.subscribe(`/topic/delivery/${id}`, (message) => {
+                console.log("배달 요청 도착!");
+                const orderId = JSON.parse(message.body);
+                console.log(orderId);
+            })
+        }
+    })
+})
+
+onUnmounted( () => {
+    if(stompClient)
+    stompClient.deactivate();
+})
 
 
 watch(deliveryStatus, async(status) => {
