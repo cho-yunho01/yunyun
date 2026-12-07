@@ -1,9 +1,17 @@
 <script setup>
 import api from '@/api/axios';
 import LogOut from '@/components/common/LogOut.vue';
-import { ref } from 'vue';
+import { ref,watch } from 'vue';
 
 const deliveryStatus = ref('INACTIVE');
+
+
+watch(deliveryStatus, async(status) => {
+    const url = "/delivery/status"
+    await api.post(url,{
+        deliveryStatus: status
+    } )
+})
 
 </script>
 
@@ -11,9 +19,24 @@ const deliveryStatus = ref('INACTIVE');
     <div class = "page">
         <div class = "container">
             <LogOut/>
+            <div class="delivery-status">
+                    <h1
+                        v-if="deliveryStatus === 'AVAILABLE'"
+                        class="available"
+                    >
+                        🛵 배달 가능
+                    </h1>
+
+                    <h1
+                        v-else
+                        class="inactive"
+                    >
+                        🔴 비활성
+                    </h1>
+                </div>
             <div class = "status-wrapper">
                 <select v-model="deliveryStatus" class = "status-select">
-                    <option value = "AVAILABLE">배달 중</option>
+                    <option value = "AVAILABLE">배달 가능</option>
                     <option value = "INACTIVE">비활성</option>
                 </select>
             </div>
@@ -93,5 +116,18 @@ const deliveryStatus = ref('INACTIVE');
     font-size: 10px;
 
     pointer-events: none;
+}
+
+.delivery-status h1 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.delivery-status .available {
+    color: #2563EB;
+}
+
+.delivery-status .inactive {
+    color: #DC2626;
 }
 </style>
