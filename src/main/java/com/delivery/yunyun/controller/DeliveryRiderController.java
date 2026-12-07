@@ -17,17 +17,20 @@ public class DeliveryRiderController {
     private final DeliveryRiderService deliveryRiderService;
 
     // 1. 주문상태 변화
+    @PostMapping("/order/status")
     public ResponseEntity<?> deliveryOrderStatus(@AuthenticationPrincipal DeliveryRider rider, DeliveryRequest request){
         deliveryRiderService.deliveryOrderStatus(rider, request);
         return ResponseEntity.ok().build();
     }
 
     // 2. 배달원 상태 변화
-    public ResponseEntity<?> deliverStatus(@AuthenticationPrincipal DeliveryRider rider, DeliverStatusRequest request){
+    @PostMapping("/status")
+    public ResponseEntity<?> deliverStatus(@AuthenticationPrincipal DeliveryRider rider, @RequestBody DeliverStatusRequest request){
         deliveryRiderService.deliverStatus(rider, request);
         return ResponseEntity.ok().build();
     }
     // 3. 배달원 정보 조회
+    @PostMapping("/info")
     public ResponseEntity<RiderInfoResponse> deliveryInfo(@AuthenticationPrincipal DeliveryRider rider){
         RiderInfoResponse info = deliveryRiderService.deliverInfo(rider);
         return ResponseEntity.ok(info);
