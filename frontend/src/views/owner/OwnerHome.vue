@@ -9,6 +9,7 @@ import OrderNotification from '@/components/OrderNotification.vue';
     import { onMounted, onUnmounted } from 'vue';
     import { ref } from 'vue';
 
+    // 로그인하면서 ID값을 받아놓음
     const id = localStorage.getItem("id");
     const newOrderResponse = ref([]);
 
