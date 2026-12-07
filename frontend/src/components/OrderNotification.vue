@@ -1,4 +1,3 @@
-```vue
 <script setup>
 const props = defineProps({
     order: Object

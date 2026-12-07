@@ -7,6 +7,8 @@ import com.delivery.yunyun.dto.request.store.StoreCreateRequest;
 import com.delivery.yunyun.dto.request.store.StoreUpdateRequest;
 import com.delivery.yunyun.dto.response.store.StoreMenuListResponse;
 import com.delivery.yunyun.dto.response.store.StoreResponse;
+import com.delivery.yunyun.error.CustomException;
+import com.delivery.yunyun.error.ErrorCode;
 import com.delivery.yunyun.repository.MenuRepository;
 import com.delivery.yunyun.repository.OwnerRepository;
 import com.delivery.yunyun.repository.StoreRepository;
@@ -129,5 +131,11 @@ public class StoreService {
                         .introduction(s.getIntroduction())
                         .build()
         ).toList();
+    }
+
+    public String getStoreName(Long orderId){
+        Store store = storeRepository.findById(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND));
+        return store.getStoreName();
     }
 }

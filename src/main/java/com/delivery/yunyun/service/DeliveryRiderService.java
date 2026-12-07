@@ -28,6 +28,7 @@ public class DeliveryRiderService {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final SimpMessagingTemplate simpMessagingTemplate;
+    private final StoreService storeService;
 
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
@@ -118,8 +119,16 @@ public class DeliveryRiderService {
 
     public void sendMessage(Long orderId){
         List<DeliveryRider> riderList = deliveryRiderRepository.findAllByStatus(RiderStatus.AVAILABLE);
+
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+
         riderList.stream()
                 .forEach(rider ->
-                        simpMessagingTemplate.convertAndSend("/topic/delivery"+rider.getId(), orderId));
+                        simpMessagingTemplate
+                                .convertAndSend("/topic/delivery"+rider.getId(), DeliveryNotificationRequest.builder()
+                                        .storeName(storeService.getStoreName(order.getStoreId()))
+                                        .orderId(orderId)
+                                        .build()));
     }
 }
