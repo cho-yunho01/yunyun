@@ -24,14 +24,45 @@ const logOut = (isTrue) => {
 </script>
 
 <template>
-<button @click="isLogOut = true">
+<button @click="isLogOut = true" class = "button">
     로그아웃
 </button>
 
 <div v-if="isLogOut">
-    <Action :message="message" 
+    <Action :message="message"
     :resultTrue = "resultTrue"
     :resultFalse="resultFalse"
     @result="logOut" />
 </div>
 </template>
+
+<style scoped>
+
+.button {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+
+    background-color: #60A5FA;
+    color: white;
+
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #3B82F6;
+}
+
+.button:active {
+    transform: scale(0.96);
+}
+
+</style>
