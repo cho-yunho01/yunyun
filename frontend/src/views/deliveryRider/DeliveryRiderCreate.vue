@@ -85,6 +85,8 @@ const request = async(data) => {
 <style scoped>
 .border {
     border: 2px black solid;
+    border-radius: 10px;
+
     width: 500px;
     max-width: 90%;
     margin: 20px auto;
