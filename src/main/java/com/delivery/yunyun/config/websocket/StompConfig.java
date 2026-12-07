@@ -20,5 +20,9 @@ public class StompConfig implements WebSocketMessageBrokerConfigurer {
         registry.addEndpoint("/ws/order")
                 .setAllowedOriginPatterns("http://localhost:5173")
                 .withSockJS();
+
+        registry.addEndpoint("/ws/delivery")
+                .setAllowedOriginPatterns("http://localhost:5173")
+                .withSockJS();
     }
 }
