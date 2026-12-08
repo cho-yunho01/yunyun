@@ -25,14 +25,16 @@ const cancel = (orderId) => {
                 <div>매장 명 : {{ props.delivery.storeName }}</div>
                 <div>주문 ID : {{ props.delivery.orderId }}</div>
             </div>
-            <button @Click = "accept(props.delivery.orderId)"
-                class ="button confirm">
-                수락
-            </button>
-            <button @click="cancel(props.delivery.orderId)"
-                class = "button cancel">
-                거절
-            </button>
+            <div class = "button-wrapper">
+                <button @Click = "accept(props.delivery.orderId)"
+                    class ="button confirm">
+                    수락
+                </button>
+                <button @click="cancel(props.delivery.orderId)"
+                    class = "button cancel">
+                    거절
+                </button>
+            </div>
         </div>
     </div>
 </template>
@@ -60,6 +62,13 @@ const cancel = (orderId) => {
     background-color: white;
     padding: 20px;
     border-radius: 10px;
+}
+
+.button-wrapper{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
 }
 
 .button{
