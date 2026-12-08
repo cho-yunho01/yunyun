@@ -126,7 +126,7 @@ public class DeliveryRiderService {
         riderList.stream()
                 .forEach(rider ->
                         simpMessagingTemplate
-                                .convertAndSend("/topic/delivery"+rider.getId(), DeliveryNotificationRequest.builder()
+                                .convertAndSend("/topic/delivery/"+rider.getId(), DeliveryNotificationRequest.builder()
                                         .storeName(storeService.getStoreName(order.getStoreId()))
                                         .orderId(orderId)
                                         .build()));

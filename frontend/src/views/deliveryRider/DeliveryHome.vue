@@ -16,7 +16,7 @@ const newDeliveryResponse = ref([]);
 onMounted(() => {
     stompClient = new Client({
         webSocketFactory: () => {
-            return new SockJS("http://localhost:8000/ws/delivery")
+            return new SockJS("http://localhost:8080/ws/delivery")
         },
         onConnect: () => {
             console.log("WebSocket 연결 성공");
@@ -24,10 +24,13 @@ onMounted(() => {
             stompClient.subscribe(`/topic/delivery/${id}`, (message) => {
                 console.log("배달 요청 도착!");
                 const request = JSON.parse(message.body);
+                getNotifications(request);
                 console.log(orderId);
             })
         }
     })
+
+    stompClient.activate();
 })
 
 onUnmounted( () => {
