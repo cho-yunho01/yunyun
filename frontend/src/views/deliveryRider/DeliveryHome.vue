@@ -5,10 +5,13 @@ import { ref,watch } from 'vue';
 import { Client } from '@stomp/stompjs';
 import { onMounted, onUnmounted } from 'vue';
 import SockJS from 'sockjs-client';
+import DeliveryNotification from '@/components/DeliveryNotification.vue';
 
 const deliveryStatus = ref('INACTIVE');
 const id = localStorage.getItem("id");
 let stompClient = null;
+
+const newDeliveryResponse = ref([]);
 
 onMounted(() => {
     stompClient = new Client({
@@ -20,7 +23,7 @@ onMounted(() => {
 
             stompClient.subscribe(`/topic/delivery/${id}`, (message) => {
                 console.log("배달 요청 도착!");
-                const orderId = JSON.parse(message.body);
+                const request = JSON.parse(message.body);
                 console.log(orderId);
             })
         }
@@ -40,9 +43,38 @@ watch(deliveryStatus, async(status) => {
     } )
 })
 
+const getNotifications = (request) => {
+    newDeliveryResponse.value.push(request);
+}
+
+const acceptDelivery = async(orderId) => {
+    // 배달원에 orderId post요청 구현 필요
+    // 가게 점주에게 매칭 Get요청 구현 필요
+
+    newDeliveryResponse.value = newDeliveryResponse.value.filter(
+        order => order.orderId !== orderId
+    )
+}
+
+const cancelDelivery = async(orderId) => {
+    newDeliveryResponse.value = newDeliveryResponse.value.filter(
+        order => order.orderId !== orderId
+    )
+}
+
+
 </script>
 
 <template>
+    <div v-if="newDeliveryResponse.length > 0">
+        <DeliveryNotification 
+        v-for="value in newDeliveryResponse"
+        :key = "value.orderId"
+        :delivery="value"
+        @accept="acceptDelivery"
+        @cancel="cancelDelivery"/>
+    </div>
+
     <div class = "page">
         <div class = "container">
             <LogOut/>

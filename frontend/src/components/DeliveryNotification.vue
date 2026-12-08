@@ -1,10 +1,40 @@
 <script setup>
+const props = defineProps({
+    delivery : Object
+})
 
+const emit = defineEmits([
+    'accept',
+    'cancel',
+])
+
+const accept = (orderId) => {
+    emit('accept', orderId)
+}
+
+const cancel = (orderId) => {
+    emit('cancel', orderId)
+}
 </script>
 
 <template>
-
-
+    <div class = "overlay">
+        <div class = "modal">
+            <h2>새 배달이 들어왔습니다!</h2>
+            <div class = "container">
+                <div>매장 명 : {{ props.delivery.storeName }}</div>
+                <div>주문 ID : {{ props.delivery.orderId }}</div>
+            </div>
+            <button @Click = "accept(props.delivery.orderId)"
+                class ="button confirm">
+                수락
+            </button>
+            <button @click="cancel(props.delivery.orderId)"
+                class = "button cancel">
+                거절
+            </button>
+        </div>
+    </div>
 </template>
 
 <style scoped>
