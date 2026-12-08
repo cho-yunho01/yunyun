@@ -33,19 +33,15 @@ public class DeliveryRiderService {
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
         if(request.status().equals("DELIVERING")){
-            if(rider.getStatus() != RiderStatus.AVAILABLE){
-//            throw new CustomException(); // 배달 가능 상태가 아닐 시 오류 처리 만들기
-            }
-            else{
-                Order order = orderRepository.findById(request.orderId())
-                                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
-                order.setOrderStatus(OrderStatus.DELIVERING);
-                rider.setStatus(RiderStatus.DELIVERING);
-                rider.setOrderId(request.orderId());
+            System.out.println("deliveryOrderStatus 들어옴");
+            Order order = orderRepository.findById(request.orderId())
+                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+            order.setOrderStatus(OrderStatus.DELIVERING);
+            rider.setStatus(RiderStatus.DELIVERING);
+            rider.setOrderId(request.orderId());
 
-                orderRepository.save(order);
-                deliveryRiderRepository.save(rider);
-            }
+            orderRepository.save(order);
+            deliveryRiderRepository.save(rider);
         }
         // 배달 중에서 배달 완료로 바꿀 때
         else{

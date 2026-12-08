@@ -26,7 +26,7 @@ const cancel = (orderId) => {
                 <div>주문 ID : {{ props.delivery.orderId }}</div>
             </div>
             <div class = "button-wrapper">
-                <button @Click = "accept(props.delivery.orderId)"
+                <button @click = "accept(props.delivery.orderId)"
                     class ="button confirm">
                     수락
                 </button>

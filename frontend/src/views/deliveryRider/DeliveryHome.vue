@@ -25,7 +25,7 @@ onMounted(() => {
                 console.log("배달 요청 도착!");
                 const request = JSON.parse(message.body);
                 getNotifications(request);
-                console.log(orderId);
+                console.log(request.orderId);
             })
         }
     })
@@ -52,6 +52,11 @@ const getNotifications = (request) => {
 
 const acceptDelivery = async(orderId) => {
     // 배달원에 orderId post요청 구현 필요
+    const url = "/delivery/order/status"
+    await api.post(url,{
+        orderId : orderId,
+        status : 'DELIVERING'
+    })
     // 가게 점주에게 매칭 Get요청 구현 필요
 
     newDeliveryResponse.value = newDeliveryResponse.value.filter(

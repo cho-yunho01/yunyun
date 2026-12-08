@@ -18,7 +18,7 @@ public class DeliveryRiderController {
 
     // 1. 주문상태 변화
     @PostMapping("/order/status")
-    public ResponseEntity<?> deliveryOrderStatus(@AuthenticationPrincipal DeliveryRider rider, DeliveryRequest request){
+    public ResponseEntity<?> deliveryOrderStatus(@AuthenticationPrincipal DeliveryRider rider, @RequestBody DeliveryRequest request){
         deliveryRiderService.deliveryOrderStatus(rider, request);
         return ResponseEntity.ok().build();
     }
