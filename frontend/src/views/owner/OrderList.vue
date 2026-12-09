@@ -14,6 +14,8 @@ const newOrderResponse = ref([]);
 
 const id = localStorage.getItem('id');
 
+const matchedOrder = ref([]);
+
 
 const orderRequest = async () => {
     const url = `/order/info/list`;
@@ -48,6 +50,12 @@ onMounted(() => {
                     orderRequest();
                     pendingOrderRequest();
                     getNotifications(orderId);
+                })
+
+                stompClient.subscribe(`/topic/owner/delivery/${id}`, (message) => {
+                    console.log("매칭 완료!");
+                    const delivery = JSON.parse(message.body)
+                    matchedOrder.value.push(delivery);
                 })
             }
 
@@ -123,15 +131,26 @@ onUnmounted(() => {
     <section class="order-section confirmed">
         <h1>확인이 된 주문들</h1>
 
-        <div v-for="orders in orderList" :key="orders.orderId" class="order-item">
-            주문 ID : {{ orders.orderId }}
+        <div class = "container">
+            <div v-for="orders in orderList" :key="orders.orderId" class="order-item">
+                주문 ID : {{ orders.orderId }}
 
-            <OrderInfo
-                :order="orders"
-                button="ACCEPTED"
-                @accept="acceptOrder"
-                @cancel="cancelOrder"
-            />
+                <OrderInfo
+                    :order="orders"
+                    button="ACCEPTED"
+                    @accept="acceptOrder"
+                    @cancel="cancelOrder"
+                />
+                <div class = "delivery">
+                    <div class = "delivery-confirm"
+                        v-if = "matchedOrder.some(delivery => delivery.orderId === orders.orderId)">
+                        매칭 완료!
+                    </div>
+                    <div v-else class = "delivery-pending">
+                        매칭 대기 중. . .
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -150,6 +169,8 @@ onUnmounted(() => {
 <style scoped>
 .order-section {
     margin-bottom: 80px;
+    display : flex;
+    flex-direction: column;
 }
 
 .confirmed {
@@ -158,5 +179,35 @@ onUnmounted(() => {
 
 .order-item {
     margin-bottom: 30px;
+}
+
+.delivery{
+    display : flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.delivery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.delivery-confirm {
+    padding: 10px 20px;
+    background-color: #e5f7e9;
+    color: #218838;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+.delivery-pending {
+    padding: 10px 20px;
+    background-color: #fff3cd;
+    color: #856404;
+    border-radius: 8px;
+    font-weight: bold;
 }
 </style>
