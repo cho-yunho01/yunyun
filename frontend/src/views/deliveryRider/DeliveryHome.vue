@@ -13,6 +13,8 @@ let stompClient = null;
 
 const newDeliveryResponse = ref([]);
 
+const newPickUpResponse = ref([])
+
 onMounted(() => {
     stompClient = new Client({
         webSocketFactory: () => {
@@ -26,6 +28,12 @@ onMounted(() => {
                 const request = JSON.parse(message.body);
                 getNotifications(request);
                 console.log(request.orderId);
+            })
+
+            stompClient.subscribe(`/topic/delivery/completed/${id}`, (message) => {
+                console.log("픽업 요청 도착!")
+                const request = JSON.parse(message.body);
+
             })
         }
     })
@@ -47,7 +55,12 @@ watch(deliveryStatus, async(status) => {
 })
 
 const getNotifications = (request) => {
-    newDeliveryResponse.value.push(request);
+    if(request.type === 'DELIVERY'){
+        newDeliveryResponse.value.push(request);
+    }
+    else{
+        newPickUpResponse.value.push(request);
+    }
 }
 
 const acceptDelivery = async(orderId) => {
@@ -68,6 +81,11 @@ const cancelDelivery = async(orderId) => {
     )
 }
 
+const close = (orderId) => {
+    newPickUpResponse.value.filter(
+        order => order.orderId !== orderId
+    )
+}
 
 </script>
 
@@ -77,8 +95,20 @@ const cancelDelivery = async(orderId) => {
         v-for="value in newDeliveryResponse"
         :key = "value.orderId"
         :delivery="value"
+        header = "새 배달이 들어왔습니다!"
+        buttons="DELIVERY"
         @accept="acceptDelivery"
         @cancel="cancelDelivery"/>
+    </div>
+
+    <div v-if = "newPickUpResponse.length > 0 ">
+        <DeliveryNotification
+        v-for="value in newPickUpResponse"
+        :key = "value.orderId"
+        :delivery="value"
+        header="음식 조리가 완료되었습니다."
+        :buttons="PickUp"
+        @close="close"/>
     </div>
 
     <div class = "page">

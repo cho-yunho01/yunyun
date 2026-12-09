@@ -1,11 +1,17 @@
 <script setup>
 const props = defineProps({
-    delivery : Object
+    delivery : Object,
+    header : String,
+    buttons : {
+        type : String,
+        default : "DELIVERY"
+    }
 })
 
 const emit = defineEmits([
     'accept',
     'cancel',
+    'close'
 ])
 
 const accept = (orderId) => {
@@ -15,17 +21,22 @@ const accept = (orderId) => {
 const cancel = (orderId) => {
     emit('cancel', orderId)
 }
+
+const close = (orderId)=> {
+    emit('close',orderId)
+}
 </script>
 
 <template>
     <div class = "overlay">
         <div class = "modal">
-            <h2>새 배달이 들어왔습니다!</h2>
+            <h2>{{ props.header }}</h2>
             <div class = "container">
                 <div>매장 명 : {{ props.delivery.storeName }}</div>
                 <div>주문 ID : {{ props.delivery.orderId }}</div>
             </div>
-            <div class = "button-wrapper">
+            <div class = "button-wrapper"
+                v-if ="props.buttons === 'DELIVERY'">
                 <button @click = "accept(props.delivery.orderId)"
                     class ="button confirm">
                     수락
@@ -33,6 +44,13 @@ const cancel = (orderId) => {
                 <button @click="cancel(props.delivery.orderId)"
                     class = "button cancel">
                     거절
+                </button>
+            </div>
+            <div class = "button-wrapper"
+                v-else>
+                <button @click="close(props.delivery.orderId)" 
+                    class = "button confirm">
+                    확인
                 </button>
             </div>
         </div>
