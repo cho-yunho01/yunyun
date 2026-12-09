@@ -297,6 +297,7 @@ public class OrderService {
     }
 
     public void completeCooking(Owner owner, Long orderId) {
+        System.out.println("completeCooking 들어옴");
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
 

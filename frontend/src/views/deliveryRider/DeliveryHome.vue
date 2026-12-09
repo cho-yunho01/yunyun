@@ -38,6 +38,7 @@ onMounted(() => {
             stompClient.subscribe(`/topic/delivery/completed/${id}`, (message) => {
                 console.log("픽업 요청 도착!")
                 const request = JSON.parse(message.body);
+                getNotifications(request);
 
             })
         }
