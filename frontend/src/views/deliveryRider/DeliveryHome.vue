@@ -84,6 +84,8 @@ const acceptDelivery = async(orderId) => {
         pickUp : false
     })
 
+    console.log(delivery.value);
+
     newDeliveryResponse.value = newDeliveryResponse.value.filter(
         order => order.orderId !== orderId
     )
@@ -96,7 +98,7 @@ const cancelDelivery = async(orderId) => {
 }
 
 const close = (orderId) => {
-    newPickUpResponse.value.filter(
+    newPickUpResponse.value = newPickUpResponse.value.filter(
         order => order.orderId !== orderId
     )
 }
@@ -150,21 +152,56 @@ const close = (orderId) => {
                 </select>
             </div>
 
-            <div class = "order-status">
-                {{ delivery.storeName }}
-                주문 ID : {{ delivery.orderId }}
-                <div v-if="delivery.pickUp">
-                    <button class = "pickup-activate">
+            <div class="delivery-list">
+                <div
+                    class="delivery-card"
+                    v-for="value in delivery"
+                    :key="value.orderId"
+                >
+                    <div class="card-header">
+                        <h2>{{ value.storeName }}</h2>
+
+                        <span class="status-badge">
+                            배달 진행 중
+                        </span>
+                    </div>
+
+                    <div class="order-info">
+                        <span>주문 번호</span>
+                        <strong>#{{ value.orderId }}</strong>
+                    </div>
+
+                    <div class="pickup-info">
+                        <div v-if="value.pickUp">
+                            <span class="pickup-complete">
+                                픽업 완료
+                            </span>
+                        </div>
+
+                        <div v-else>
+                            <span class="pickup-waiting">
+                                음식 조리 중
+                            </span>
+                        </div>
+                    </div>
+
+                    <button
+                        v-if="value.pickUp"
+                        class="pickup-activate"
+                    >
                         픽업 완료!
                     </button>
-                </div> 
-                <div v-else>
-                    조리 중 . . . 
-                </div>
 
+                    <button
+                        v-else
+                        class="pickup-disabled"
+                        disabled
+                    >
+                        픽업 대기 중
+                    </button>
+                </div>
             </div>
         </div>
-
     </div>
 
 </template>
@@ -252,5 +289,118 @@ const close = (orderId) => {
 
 .delivery-status .inactive {
     color: #DC2626;
+}
+
+
+.delivery-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.delivery-card {
+    width: 280px;
+    padding: 22px;
+
+    background-color: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    transition: 0.2s;
+}
+
+.delivery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.status-badge {
+    padding: 5px 9px;
+
+    background-color: #DBEAFE;
+    color: #2563EB;
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.order-info {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 14px 0;
+    border-top: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.order-info span {
+    color: #6B7280;
+    font-size: 13px;
+}
+
+.order-info strong {
+    font-size: 14px;
+}
+
+.pickup-info {
+    margin: 18px 0;
+    text-align: center;
+}
+
+.pickup-complete {
+    color: #16A34A;
+    font-weight: 700;
+}
+
+.pickup-waiting {
+    color: #D97706;
+    font-weight: 700;
+}
+
+.pickup-activate,
+.pickup-disabled {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pickup-activate {
+    background-color: #2563EB;
+    color: white;
+    cursor: pointer;
+}
+
+.pickup-activate:hover {
+    background-color: #1D4ED8;
+}
+
+.pickup-disabled {
+    background-color: #E5E7EB;
+    color: #9CA3AF;
+    cursor: not-allowed;
 }
 </style>
