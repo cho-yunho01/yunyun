@@ -53,6 +53,24 @@ public class DeliveryRiderService {
             );
 
         }
+        // 점주와 배달원 매칭작업할 때
+        else if (request.status().equals("MATCHING")) {
+            Order order = orderRepository.findById(request.orderId())
+                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+
+            rider.setOrderId(request.orderId());
+
+            deliveryRiderRepository.save(rider);
+
+            simpMessagingTemplate.convertAndSend(
+                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
+                    DeliveryOrderInfoRequest.builder()
+                            .name(rider.getName())
+                            .phoneNumber(rider.getPhoneNumber())
+                            .orderId(request.orderId())
+                            .build()
+            );
+        }
         // 배달 중에서 배달 완료로 바꿀 때
         else{
             Order order = orderRepository.findById(request.orderId())
@@ -136,5 +154,12 @@ public class DeliveryRiderService {
                                         .storeName(storeService.getStoreName(order.getStoreId()))
                                         .orderId(orderId)
                                         .build()));
+    }
+
+    public DeliveryRider getDeliveryByOrderId(Long orderId){
+        DeliveryRider rider = deliveryRiderRepository.findByOrderId(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
+
+        return rider;
     }
 }

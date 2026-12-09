@@ -13,4 +13,6 @@ import java.util.Optional;
 public interface DeliveryRiderRepository extends JpaRepository<DeliveryRider, Long> {
     Optional<DeliveryRider> findByUserId(String username);
     List<DeliveryRider> findAllByStatus(RiderStatus status);
+
+    Optional<DeliveryRider> findByOrderId(Long orderId);
 }

@@ -1,6 +1,7 @@
 package com.delivery.yunyun.service;
 
 import com.delivery.yunyun.domain.*;
+import com.delivery.yunyun.dto.request.deliveryRider.DeliveryNotificationRequest;
 import com.delivery.yunyun.dto.request.order.OrderItemListRequest;
 import com.delivery.yunyun.dto.response.order.OrderItemResponse;
 import com.delivery.yunyun.dto.response.order.OrderNotification;
@@ -25,6 +26,7 @@ public class OrderService {
     private final MenuRepository menuRepository;
     private final CustomerRepository customerRepository;
     private final DeliveryRiderService deliveryRiderService;
+    private final StoreService storeService;
 
     public void createOrder(Customer customer, OrderItemListRequest request) {
         System.out.println("OrderItemListRequest의 값: "+request);
@@ -289,11 +291,24 @@ public class OrderService {
                 }
         ).toList();
 
-        for(int i = 0 ;i< orderResponses.size(); i++){
-            System.out.println("orderResponses의 orderID [" + i + "] : "+orderResponses.get(i).orderId());
-        }
 
         return orderResponses;
 
+    }
+
+    public void completeCooking(Owner owner, Long orderId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+
+        order.setOrderStatus(OrderStatus.COOKING_COMPLETED);
+
+        DeliveryRider rider = deliveryRiderService.getDeliveryByOrderId(orderId);
+
+        simpMessagingTemplate.convertAndSend("/topic/delivery/completed/"+rider.getId(),
+                DeliveryNotificationRequest.builder()
+                        .storeName(storeService.getStoreName(order.getStoreId()))
+                        .orderId(orderId)
+                        .build()
+                );
     }
 }

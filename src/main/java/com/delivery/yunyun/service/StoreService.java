@@ -133,8 +133,8 @@ public class StoreService {
         ).toList();
     }
 
-    public String getStoreName(Long orderId){
-        Store store = storeRepository.findById(orderId)
+    public String getStoreName(Long storeId){
+        Store store = storeRepository.findById(storeId)
                 .orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND));
         return store.getStoreName();
     }

@@ -111,6 +111,14 @@ onUnmounted(() => {
             order => order.orderId !== orderId
         )
     }
+
+    const complete = async(orderId) => {
+        const url = "/order/cooking"
+        await api.post(url, {
+            orderId : orderId
+        })
+    }
+
 </script>
 
 <template>
@@ -141,16 +149,24 @@ onUnmounted(() => {
                     @accept="acceptOrder"
                     @cancel="cancelOrder"
                 />
+
                 <div class = "delivery">
                     <div class = "delivery-confirm"
                         v-if = "matchedOrder.some(delivery => delivery.orderId === orders.orderId)">
-                        매칭 완료!
+                        ✅ 매칭 완료!
                     </div>
                     <div v-else class = "delivery-pending">
-                        매칭 대기 중. . .
+                        ◷ 매칭 대기 중. . .
                     </div>
+
+                    <button @click = "complete(orders.orderId)"
+                        class = "complete">
+                        😋 조리 완료
+                    </button>
                 </div>
+
             </div>
+
         </div>
     </section>
 
@@ -209,5 +225,26 @@ onUnmounted(() => {
     color: #856404;
     border-radius: 8px;
     font-weight: bold;
+}
+
+.complete{
+    cursor: pointer;
+    padding : 10px 20px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border:none;
+    border-radius: 8px;
+
+    transition : 0.2s;
+}
+
+.complete :hover{
+    background-color: #1d4ed8;
+}
+
+.complete :active{
+    transform: scale(0.95);
 }
 </style>

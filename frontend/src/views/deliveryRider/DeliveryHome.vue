@@ -51,13 +51,11 @@ const getNotifications = (request) => {
 }
 
 const acceptDelivery = async(orderId) => {
-    // 배달원에 orderId post요청 구현 필요
     const url = "/delivery/order/status"
     await api.post(url,{
         orderId : orderId,
-        status : 'DELIVERING'
+        status : 'MATCHING'
     })
-    // 가게 점주에게 매칭 Get요청 구현 필요
 
     newDeliveryResponse.value = newDeliveryResponse.value.filter(
         order => order.orderId !== orderId
@@ -106,6 +104,10 @@ const cancelDelivery = async(orderId) => {
                     <option value = "AVAILABLE">배달 가능</option>
                     <option value = "INACTIVE">비활성</option>
                 </select>
+            </div>
+
+            <div class = "order-status">
+                // 현재 주문 정보가 나옴
             </div>
         </div>
 
