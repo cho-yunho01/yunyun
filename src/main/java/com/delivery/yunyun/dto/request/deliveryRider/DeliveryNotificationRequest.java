@@ -5,6 +5,7 @@ import lombok.Builder;
 @Builder
 public record DeliveryNotificationRequest(
         String storeName,
+        String type,
         Long orderId
 ) {
 }

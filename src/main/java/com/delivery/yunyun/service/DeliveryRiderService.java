@@ -153,6 +153,7 @@ public class DeliveryRiderService {
                                 .convertAndSend("/topic/delivery/"+rider.getId(), DeliveryNotificationRequest.builder()
                                         .storeName(storeService.getStoreName(order.getStoreId()))
                                         .orderId(orderId)
+                                        .type("DELIVERY")
                                         .build()));
     }
 

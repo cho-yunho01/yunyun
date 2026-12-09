@@ -308,6 +308,7 @@ public class OrderService {
                 DeliveryNotificationRequest.builder()
                         .storeName(storeService.getStoreName(order.getStoreId()))
                         .orderId(orderId)
+                        .type("PICK_UP")
                         .build()
                 );
     }
