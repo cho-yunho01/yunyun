@@ -11,9 +11,14 @@ const deliveryStatus = ref('INACTIVE');
 const id = localStorage.getItem("id");
 let stompClient = null;
 
+// 새로운 주문 배열
 const newDeliveryResponse = ref([]);
 
+// 픽업 요청 배열
 const newPickUpResponse = ref([])
+
+// 배달원이 배달해야할 배열
+const delivery = ref([]);
 
 onMounted(() => {
     stompClient = new Client({
@@ -68,6 +73,15 @@ const acceptDelivery = async(orderId) => {
     await api.post(url,{
         orderId : orderId,
         status : 'MATCHING'
+    })
+
+    const deliveryOrder = newDeliveryResponse.value.find(
+        order => order.orderId === orderId
+    )
+
+    delivery.value.push({
+        ...deliveryOrder,
+        pickUp : false
     })
 
     newDeliveryResponse.value = newDeliveryResponse.value.filter(
@@ -137,7 +151,17 @@ const close = (orderId) => {
             </div>
 
             <div class = "order-status">
-                // 현재 주문 정보가 나옴
+                {{ delivery.storeName }}
+                주문 ID : {{ delivery.orderId }}
+                <div v-if="delivery.pickUp">
+                    <button class = "pickup-activate">
+                        픽업 완료!
+                    </button>
+                </div> 
+                <div v-else>
+                    조리 중 . . . 
+                </div>
+
             </div>
         </div>
 
