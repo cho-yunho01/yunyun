@@ -138,4 +138,11 @@ public class StoreService {
                 .orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND));
         return store.getStoreName();
     }
+
+    public Long getOwnerId(Long storeId){
+        Store store = storeRepository.findById(storeId)
+                .orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND));
+
+        return store.getOwnerId();
+    }
 }

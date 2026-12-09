@@ -42,6 +42,16 @@ public class DeliveryRiderService {
 
             orderRepository.save(order);
             deliveryRiderRepository.save(rider);
+
+            simpMessagingTemplate.convertAndSend(
+                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
+                    DeliveryOrderInfoRequest.builder()
+                            .name(rider.getName())
+                            .phoneNumber(rider.getPhoneNumber())
+                            .orderId(request.orderId())
+                            .build()
+            );
+
         }
         // 배달 중에서 배달 완료로 바꿀 때
         else{
