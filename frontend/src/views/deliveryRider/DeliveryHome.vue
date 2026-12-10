@@ -172,6 +172,16 @@ const close = (orderId) => {
                         <strong>#{{ value.orderId }}</strong>
                     </div>
 
+                    <div class = "menu-info" v-for="menu in value"
+                        :key ="menu.orderId">
+                         메뉴 : {{ menu.menuName}}
+                         수량 : {{ menu.quantity }}
+                    </div>
+
+                    <div class = "total-price">
+                        가격 : {{ value.totalPrice }}
+                    </div>
+
                     <div class="pickup-info">
                         <div v-if="value.pickUp">
                             <span class="pickup-complete">
@@ -403,5 +413,34 @@ const close = (orderId) => {
     background-color: #E5E7EB;
     color: #9CA3AF;
     cursor: not-allowed;
+}
+.menu-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 10px;
+    margin-top: 8px;
+
+    background-color: #F9FAFB;
+    border-radius: 8px;
+
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+}
+.total-price {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    margin-top: 15px;
+    padding-top: 15px;
+
+    border-top: 1px solid #E5E7EB;
+
+    font-size: 17px;
+    font-weight: 700;
+    color: #2563EB;
 }
 </style>
