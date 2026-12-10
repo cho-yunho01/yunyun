@@ -120,6 +120,13 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "FAVORITE_002",
             "찜한 가게를 찾을 수 없습니다."
+    ),
+
+    // 배달 매칭
+    DELIVERY_MAPPING_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+        "DELIVERY_001",
+                "배달 매칭 정보를 찾을 수 없습니다."
     );
 
 
