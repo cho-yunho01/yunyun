@@ -14,7 +14,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class OrderQueryService {
+public class DeliveryMappingService {
 
     private final OrderRepository orderRepository;
     private final MenuService menuService;

@@ -7,7 +7,6 @@ import com.delivery.yunyun.domain.OrderStatus;
 import com.delivery.yunyun.domain.RiderStatus;
 import com.delivery.yunyun.dto.request.deliveryRider.*;
 import com.delivery.yunyun.dto.response.LoginResponse;
-import com.delivery.yunyun.dto.response.deliveryRider.DeliveryOrderInfo;
 import com.delivery.yunyun.dto.response.deliveryRider.OrderInfoResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.RiderInfoResponse;
 import com.delivery.yunyun.error.CustomException;
@@ -31,7 +30,7 @@ public class DeliveryRiderService {
     private final JwtTokenProvider jwtTokenProvider;
     private final SimpMessagingTemplate simpMessagingTemplate;
     private final StoreService storeService;
-    private final OrderQueryService orderQueryService;
+    private final DeliveryMappingService deliveryMappingService;
 
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
@@ -168,7 +167,7 @@ public class DeliveryRiderService {
     }
 
     public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
-        OrderInfoResponse orderInfo = orderQueryService.getOrderInfo(orderId);
+        OrderInfoResponse orderInfo = deliveryMappingService.getOrderInfo(orderId);
         return orderInfo;
     }
 }
