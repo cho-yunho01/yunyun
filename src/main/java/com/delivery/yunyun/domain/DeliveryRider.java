@@ -33,8 +33,6 @@ public class DeliveryRider implements UserDetails {
 
     private String phoneNumber;
 
-    private Long orderId;
-
     @Enumerated(EnumType.STRING)
     private RiderStatus status;
 
