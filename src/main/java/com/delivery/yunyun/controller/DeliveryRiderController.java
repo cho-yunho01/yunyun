@@ -66,10 +66,5 @@ public class DeliveryRiderController {
         return ResponseEntity.ok(loginResponse);
     }
 
-    // 8. 배달원 주문 정보 조회
-    @GetMapping("/order/info")
-    private ResponseEntity<OrderInfoResponse> getOrderInfo(@AuthenticationPrincipal DeliveryRider rider, @RequestBody Long orderId){
-        OrderInfoResponse response = deliveryRiderService.getOrderInfo(rider, orderId);
-        return ResponseEntity.ok(response);
-    }
+
 }

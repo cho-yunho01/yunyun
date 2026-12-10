@@ -162,12 +162,7 @@ public class DeliveryRiderService {
     public DeliveryRider getDeliveryByOrderId(Long orderId){
         DeliveryRider rider = deliveryRiderRepository.findByOrderId(orderId)
                 .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
-
         return rider;
     }
 
-    public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
-        OrderInfoResponse orderInfo = deliveryMappingService.getOrderInfo(orderId);
-        return orderInfo;
-    }
 }

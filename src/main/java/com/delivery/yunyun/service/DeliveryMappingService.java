@@ -1,12 +1,13 @@
 package com.delivery.yunyun.service;
 
+import com.delivery.yunyun.domain.DeliveryRider;
 import com.delivery.yunyun.domain.Order;
 import com.delivery.yunyun.domain.OrderItem;
 import com.delivery.yunyun.dto.response.deliveryRider.DeliveryOrderInfo;
 import com.delivery.yunyun.dto.response.deliveryRider.OrderInfoResponse;
 import com.delivery.yunyun.error.CustomException;
 import com.delivery.yunyun.error.ErrorCode;
-import com.delivery.yunyun.repository.OrderRepository;
+import com.delivery.yunyun.repository.DeliveryMappingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,14 +17,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeliveryMappingService {
 
-    private final OrderRepository orderRepository;
+    private final DeliveryMappingRepository deliveryMappingRepository;
     private final MenuService menuService;
     private final StoreService storeService;
 
-    public OrderInfoResponse getOrderInfo(Long orderId) {
+    public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
 
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+        Order order = deliveryMappingRepository.findByOrder_OrderId(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND))
+                .getOrder();
 
         List<OrderItem> orderItems = order.getOrderItemList();
 
