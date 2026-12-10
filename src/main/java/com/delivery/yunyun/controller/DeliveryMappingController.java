@@ -11,6 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/mapping")
@@ -26,8 +28,8 @@ public class DeliveryMappingController {
 
     // 2. 점주의 배달원 매칭 정보
     @GetMapping("/owner/deliver/info")
-    private ResponseEntity<DeliveryInfoResponse> getDeliveryInfo(@AuthenticationPrincipal Owner owner){
-        DeliveryInfoResponse response = deliveryMappingService.getDeliveryInfo(owner);
+    private ResponseEntity<List<DeliveryInfoResponse>> getDeliveryInfo(@AuthenticationPrincipal Owner owner){
+        List<DeliveryInfoResponse> response = deliveryMappingService.getDeliveryInfo(owner);
         return ResponseEntity.ok(response);
     }
 

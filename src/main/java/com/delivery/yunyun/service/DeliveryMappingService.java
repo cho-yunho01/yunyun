@@ -44,8 +44,21 @@ public class DeliveryMappingService {
                 .build();
     }
 
-    public DeliveryInfoResponse getDeliveryInfo(Owner owner) {
-        return null;
+    public List<DeliveryInfoResponse> getDeliveryInfo(Owner owner) {
+        Long storeId = owner.getStoreId();
+        List<DeliveryMapping> deliveryMappingList = deliveryMappingRepository.findAllByOrder_StoreId(storeId);
+        // 나중에 성능 개선 필요해보임
+        return deliveryMappingList.stream().map(
+                mapping -> {
+                    DeliveryRider rider = mapping.getDeliveryRider();
+                    Order order = mapping.getOrder();
+                    return DeliveryInfoResponse.builder()
+                            .name(rider.getName())
+                            .phoneNumber(rider.getPhoneNumber())
+                            .orderId(order.getOrderId())
+                            .build();
+                }
+        ).toList();
     }
 
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
