@@ -31,7 +31,7 @@ public class DeliveryRiderService {
     private final JwtTokenProvider jwtTokenProvider;
     private final SimpMessagingTemplate simpMessagingTemplate;
     private final StoreService storeService;
-    private final OrderService orderService;
+    private final OrderQueryService orderQueryService;
 
     public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
@@ -168,7 +168,7 @@ public class DeliveryRiderService {
     }
 
     public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
-        OrderInfoResponse orderInfo = orderService.getOrderInfo(orderId);
+        OrderInfoResponse orderInfo = orderQueryService.getOrderInfo(orderId);
         return orderInfo;
     }
 }

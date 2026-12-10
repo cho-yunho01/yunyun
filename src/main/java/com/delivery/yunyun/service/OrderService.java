@@ -317,22 +317,4 @@ public class OrderService {
                 );
     }
 
-    public OrderInfoResponse getOrderInfo(Long orderId) {
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
-        List<OrderItem> orderItems = order.getOrderItemList();
-
-        List<DeliveryOrderInfo> deliveryOrderInfos = menuService.getOrderInfo(orderItems);
-
-        String storeName = storeService.getStoreName(orderId);
-
-        return OrderInfoResponse.builder()
-                .storeName(storeName)
-                .orderId(orderId)
-                .totalPrice(order.getTotalPrice())
-                .infoList(deliveryOrderInfos)
-                .build();
-
-
-    }
 }
