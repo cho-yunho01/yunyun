@@ -169,5 +169,6 @@ public class DeliveryRiderService {
 
     public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
         OrderInfoResponse orderInfo = orderService.getOrderInfo(orderId);
+        return orderInfo;
     }
 }
