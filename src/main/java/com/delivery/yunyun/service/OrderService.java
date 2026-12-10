@@ -3,6 +3,8 @@ package com.delivery.yunyun.service;
 import com.delivery.yunyun.domain.*;
 import com.delivery.yunyun.dto.request.deliveryRider.DeliveryNotificationRequest;
 import com.delivery.yunyun.dto.request.order.OrderItemListRequest;
+import com.delivery.yunyun.dto.response.deliveryRider.DeliveryOrderInfo;
+import com.delivery.yunyun.dto.response.deliveryRider.OrderInfoResponse;
 import com.delivery.yunyun.dto.response.order.OrderItemResponse;
 import com.delivery.yunyun.dto.response.order.OrderNotification;
 import com.delivery.yunyun.dto.response.order.OrderResponse;
@@ -27,6 +29,7 @@ public class OrderService {
     private final CustomerRepository customerRepository;
     private final DeliveryRiderService deliveryRiderService;
     private final StoreService storeService;
+    private final MenuService menuService;
 
     public void createOrder(Customer customer, OrderItemListRequest request) {
         System.out.println("OrderItemListRequest의 값: "+request);
@@ -312,5 +315,24 @@ public class OrderService {
                         .type("PICK_UP")
                         .build()
                 );
+    }
+
+    public OrderInfoResponse getOrderInfo(Long orderId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+        List<OrderItem> orderItems = order.getOrderItemList();
+
+        List<DeliveryOrderInfo> deliveryOrderInfos = menuService.getOrderInfo(orderItems);
+
+        String storeName = storeService.getStoreName(orderId);
+
+        return OrderInfoResponse.builder()
+                .storeName(storeName)
+                .orderId(orderId)
+                .totalPrice(order.getTotalPrice())
+                .infoList(deliveryOrderInfos)
+                .build();
+
+
     }
 }
