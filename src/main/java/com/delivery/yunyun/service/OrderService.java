@@ -193,9 +193,6 @@ public class OrderService {
                     Customer customer = customerRepository.findById(order.getCustomerId())
                             .orElseThrow( () -> new CustomException(ErrorCode.USER_NOT_FOUND));
 
-//                    for(int i = 0 ;i< orderItemResponses.size(); i++){
-//                        System.out.println("orderItemResponses의 값 [" + i + "] : "+orderItemResponses.get(i).menuName());
-//                    }
 
                     return OrderResponse.builder()
                             .orderId(order.getOrderId())
@@ -207,10 +204,6 @@ public class OrderService {
 
                 }
         ).toList();
-
-        for(int i = 0 ;i< orderResponses.size(); i++){
-            System.out.println("orderResponses의 orderID [" + i + "] : "+orderResponses.get(i).orderId());
-        }
 
         return orderResponses;
 
@@ -261,9 +254,6 @@ public class OrderService {
         List<OrderResponse> orderResponses = orderList.stream().map(
                 order -> {
                     List<OrderItem> orderItemList = order.getOrderItemList();
-//                    for(int i = 0 ;i< orderItemList.size();i++){
-//                        System.out.println("orderItemList의 값 ["+i+"] : "+orderItemList.get(i).getOrderItemId());
-//                    }
                     List<OrderItemResponse> orderItemResponses = orderItemList.stream().map(
                             item -> {
                                 Menu menu = menuRepository.findById(item.getMenuId())
@@ -278,10 +268,6 @@ public class OrderService {
 
                     Customer customer = customerRepository.findById(order.getCustomerId())
                             .orElseThrow( () -> new CustomException(ErrorCode.USER_NOT_FOUND));
-
-//                    for(int i = 0 ;i< orderItemResponses.size(); i++){
-//                        System.out.println("orderItemResponses의 값 [" + i + "] : "+orderItemResponses.get(i).menuName());
-//                    }
 
                     return OrderResponse.builder()
                             .orderId(order.getOrderId())
