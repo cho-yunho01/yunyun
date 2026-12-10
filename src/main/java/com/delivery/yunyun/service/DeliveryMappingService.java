@@ -1,14 +1,15 @@
 package com.delivery.yunyun.service;
 
-import com.delivery.yunyun.domain.DeliveryRider;
-import com.delivery.yunyun.domain.Order;
-import com.delivery.yunyun.domain.OrderItem;
+import com.delivery.yunyun.domain.*;
+import com.delivery.yunyun.dto.request.deliveryRider.DeliveryRequest;
+import com.delivery.yunyun.dto.response.deliveryRider.DeliveryInfoResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.DeliveryOrderInfo;
 import com.delivery.yunyun.dto.response.deliveryRider.OrderInfoResponse;
 import com.delivery.yunyun.error.CustomException;
 import com.delivery.yunyun.error.ErrorCode;
 import com.delivery.yunyun.repository.DeliveryMappingRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,6 +21,7 @@ public class DeliveryMappingService {
     private final DeliveryMappingRepository deliveryMappingRepository;
     private final MenuService menuService;
     private final StoreService storeService;
+    private final SimpMessagingTemplate simpMessagingTemplate;
 
     public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
 
@@ -40,5 +42,81 @@ public class DeliveryMappingService {
                 .totalPrice(order.getTotalPrice())
                 .infoList(deliveryOrderInfos)
                 .build();
+    }
+
+    public DeliveryInfoResponse getDeliveryInfo(Owner owner) {
+        return null;
+    }
+
+    public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
+        // 조리 완료 후 픽업할 때
+        if(request.status().equals("DELIVERING")){
+            Order order = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
+                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND))
+                    .getOrder();
+
+            order.setOrderStatus(OrderStatus.DELIVERING);
+            rider.setStatus(RiderStatus.DELIVERING);
+
+            DeliveryMapping deliveryMapping = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
+                            .orElseThrow(() -> new CustomException(ErrorCode.DELIVERY_MAPPING_NOT_FOUND));
+
+            deliveryMapping.setOrder(order);
+            deliveryMapping.setDeliveryRider(rider);
+
+            deliveryMappingRepository.save(deliveryMapping);
+
+            simpMessagingTemplate.convertAndSend(
+                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
+                    DeliveryInfoResponse.builder()
+                            .name(rider.getName())
+                            .phoneNumber(rider.getPhoneNumber())
+                            .orderId(request.orderId())
+                            .build()
+            );
+
+        }
+        // 점주와 배달원 매칭작업할 때
+        else if (request.status().equals("MATCHING")) {
+            Order order = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
+                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND))
+                    .getOrder();
+
+            DeliveryMapping deliveryMapping = DeliveryMapping.builder()
+                    .deliveryRider(rider)
+                    .order(order)
+                    .pickUp(false)
+                    .build();
+
+            deliveryMappingRepository.save(deliveryMapping);
+
+            simpMessagingTemplate.convertAndSend(
+                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
+                    DeliveryInfoResponse.builder()
+                            .name(rider.getName())
+                            .phoneNumber(rider.getPhoneNumber())
+                            .orderId(request.orderId())
+                            .build()
+            );
+        }
+        // 배달 중에서 배달 완료로 바꿀 때
+        else{
+            Order order = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
+                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND))
+                    .getOrder();
+
+            order.setOrderStatus(OrderStatus.DELIVERED);
+            rider.setStatus(RiderStatus.AVAILABLE);
+
+            // 일단 매칭기록은 삭제하지 않는 방향으로 설정 나중에 기록으로 찾아봐야 하기 때문
+            DeliveryMapping deliveryMapping = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
+                    .orElseThrow(() -> new CustomException(ErrorCode.DELIVERY_MAPPING_NOT_FOUND));
+
+            deliveryMapping.setOrder(order);
+            deliveryMapping.setDeliveryRider(rider);
+
+            deliveryMappingRepository.save(deliveryMapping);
+
+        }
     }
 }

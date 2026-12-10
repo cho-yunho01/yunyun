@@ -7,7 +7,7 @@ import com.delivery.yunyun.domain.OrderStatus;
 import com.delivery.yunyun.domain.RiderStatus;
 import com.delivery.yunyun.dto.request.deliveryRider.*;
 import com.delivery.yunyun.dto.response.LoginResponse;
-import com.delivery.yunyun.dto.response.deliveryRider.OrderInfoResponse;
+import com.delivery.yunyun.dto.response.deliveryRider.DeliveryInfoResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.RiderInfoResponse;
 import com.delivery.yunyun.error.CustomException;
 import com.delivery.yunyun.error.ErrorCode;
@@ -31,60 +31,6 @@ public class DeliveryRiderService {
     private final SimpMessagingTemplate simpMessagingTemplate;
     private final StoreService storeService;
     private final DeliveryMappingService deliveryMappingService;
-
-    public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
-        // 조리 완료 후 픽업할 때
-        if(request.status().equals("DELIVERING")){
-            System.out.println("deliveryOrderStatus 들어옴");
-            Order order = orderRepository.findById(request.orderId())
-                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
-            order.setOrderStatus(OrderStatus.DELIVERING);
-            rider.setStatus(RiderStatus.DELIVERING);
-            rider.setOrderId(request.orderId());
-
-            orderRepository.save(order);
-            deliveryRiderRepository.save(rider);
-
-            simpMessagingTemplate.convertAndSend(
-                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
-                    DeliveryOrderInfoRequest.builder()
-                            .name(rider.getName())
-                            .phoneNumber(rider.getPhoneNumber())
-                            .orderId(request.orderId())
-                            .build()
-            );
-
-        }
-        // 점주와 배달원 매칭작업할 때
-        else if (request.status().equals("MATCHING")) {
-            Order order = orderRepository.findById(request.orderId())
-                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
-
-            rider.setOrderId(request.orderId());
-
-            deliveryRiderRepository.save(rider);
-
-            simpMessagingTemplate.convertAndSend(
-                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
-                    DeliveryOrderInfoRequest.builder()
-                            .name(rider.getName())
-                            .phoneNumber(rider.getPhoneNumber())
-                            .orderId(request.orderId())
-                            .build()
-            );
-        }
-        // 배달 중에서 배달 완료로 바꿀 때
-        else{
-            Order order = orderRepository.findById(request.orderId())
-                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
-            order.setOrderStatus(OrderStatus.DELIVERED);
-            rider.setStatus(RiderStatus.AVAILABLE);
-            rider.setOrderId(null);
-            
-            orderRepository.save(order);
-            deliveryRiderRepository.save(rider);
-        }
-    }
 
     public void deliverStatus(DeliveryRider rider, DeliverStatusRequest request) {
         if(request.deliveryStatus().equals("AVAILABLE")){
