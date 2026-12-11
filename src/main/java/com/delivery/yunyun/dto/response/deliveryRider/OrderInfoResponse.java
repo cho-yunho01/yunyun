@@ -10,6 +10,7 @@ public record OrderInfoResponse(
         String storeName,
         Long orderId,
         BigDecimal totalPrice,
-        List<DeliveryOrderInfo> infoList
+        List<DeliveryOrderInfo> infoList,
+        Boolean pickUp
 ) {
 }
