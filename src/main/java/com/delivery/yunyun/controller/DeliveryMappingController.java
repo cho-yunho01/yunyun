@@ -39,5 +39,11 @@ public class DeliveryMappingController {
         deliveryMappingService.deliveryOrderStatus(rider, request);
         return ResponseEntity.ok().build();
     }
+    // 4. 조리 중에서 조리 완료로 변환
+    @PostMapping("/cooking")
+    public ResponseEntity<Void> completeCooking(@AuthenticationPrincipal Owner owner, @RequestBody Long orderId){
+        deliveryMappingService.completeCooking(owner, orderId);
+        return ResponseEntity.ok().build();
+    }
 
 }

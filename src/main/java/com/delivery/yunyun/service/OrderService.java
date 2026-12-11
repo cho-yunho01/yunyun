@@ -285,22 +285,5 @@ public class OrderService {
 
     }
 
-    public void completeCooking(Owner owner, Long orderId) {
-        System.out.println("completeCooking 들어옴");
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
-
-        order.setOrderStatus(OrderStatus.COOKING_COMPLETED);
-
-        DeliveryRider rider = deliveryRiderService.getDeliveryByOrderId(orderId);
-
-        simpMessagingTemplate.convertAndSend("/topic/delivery/completed/"+rider.getId(),
-                DeliveryNotificationRequest.builder()
-                        .storeName(storeService.getStoreName(order.getStoreId()))
-                        .orderId(orderId)
-                        .type("PICK_UP")
-                        .build()
-                );
-    }
 
 }

@@ -1,6 +1,7 @@
 package com.delivery.yunyun.service;
 
 import com.delivery.yunyun.domain.*;
+import com.delivery.yunyun.dto.request.deliveryRider.DeliveryNotificationRequest;
 import com.delivery.yunyun.dto.request.deliveryRider.DeliveryRequest;
 import com.delivery.yunyun.dto.response.deliveryRider.DeliveryInfoResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.DeliveryOrderInfo;
@@ -131,5 +132,26 @@ public class DeliveryMappingService {
             deliveryMappingRepository.save(deliveryMapping);
 
         }
+    }
+
+    public void completeCooking(Owner owner, Long orderId) {
+        System.out.println("completeCooking 들어옴");
+        DeliveryMapping deliveryMapping = deliveryMappingRepository.findById(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.DELIVERY_MAPPING_NOT_FOUND));
+
+        Order order = deliveryMapping.getOrder();
+
+        order.setOrderStatus(OrderStatus.COOKING_COMPLETED);
+
+        deliveryMapping.setPickUp(Boolean.TRUE);
+
+
+        simpMessagingTemplate.convertAndSend("/topic/delivery/completed/"+deliveryMapping.getDeliveryRider().getId(),
+                DeliveryNotificationRequest.builder()
+                        .storeName(storeService.getStoreName(order.getStoreId()))
+                        .orderId(orderId)
+                        .type("PICK_UP")
+                        .build()
+        );
     }
 }

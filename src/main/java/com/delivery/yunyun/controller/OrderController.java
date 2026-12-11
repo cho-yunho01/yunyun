@@ -67,10 +67,4 @@ public class OrderController {
         return ResponseEntity.ok(orderResponses);
     }
 
-    // 8. 조리 중에서 조리 완료로 변환
-    @PostMapping("/cooking")
-    public ResponseEntity<Void> completeCooking(@AuthenticationPrincipal Owner owner, @RequestBody Long orderId){
-        orderService.completeCooking(owner, orderId);
-        return ResponseEntity.ok().build();
-    }
 }
