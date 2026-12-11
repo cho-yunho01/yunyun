@@ -11,6 +11,7 @@ import com.delivery.yunyun.error.ErrorCode;
 import com.delivery.yunyun.repository.DeliveryMappingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,25 +25,31 @@ public class DeliveryMappingService {
     private final StoreService storeService;
     private final SimpMessagingTemplate simpMessagingTemplate;
 
-    public OrderInfoResponse getOrderInfo(DeliveryRider rider, Long orderId) {
+    public List<OrderInfoResponse> getOrderInfo(DeliveryRider rider, Long orderId) {
 
-        Order order = deliveryMappingRepository.findByOrder_OrderId(orderId)
-                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND))
-                .getOrder();
+        List<DeliveryMapping> deliveryMappingList = deliveryMappingRepository.findAllByDeliveryRider_Id(rider.getId());
 
-        List<OrderItem> orderItems = order.getOrderItemList();
+        // 나중에 성능 따져봤을 때 고려해보기
+        return deliveryMappingList.stream().map(
+                mapping -> {
+                    Order order = mapping.getOrder();
 
-        List<DeliveryOrderInfo> deliveryOrderInfos =
-                menuService.getOrderInfo(orderItems);
+                    List<OrderItem> orderItems = order.getOrderItemList();
 
-        String storeName = storeService.getStoreName(order.getStoreId());
+                    List<DeliveryOrderInfo> deliveryOrderInfos =
+                            menuService.getOrderInfo(orderItems);
 
-        return OrderInfoResponse.builder()
-                .storeName(storeName)
-                .orderId(orderId)
-                .totalPrice(order.getTotalPrice())
-                .infoList(deliveryOrderInfos)
-                .build();
+                    String storeName = storeService.getStoreName(order.getStoreId());
+
+                    return OrderInfoResponse.builder()
+                            .storeName(storeName)
+                            .orderId(orderId)
+                            .totalPrice(order.getTotalPrice())
+                            .infoList(deliveryOrderInfos)
+                            .pickUp(mapping.getPickUp())
+                            .build();
+                }
+        ).toList();
     }
 
     public List<DeliveryInfoResponse> getDeliveryInfo(Owner owner) {

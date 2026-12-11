@@ -10,4 +10,6 @@ public interface DeliveryMappingRepository extends JpaRepository<DeliveryMapping
     Optional<DeliveryMapping> findByOrder_OrderId(Long orderId);
 
     List<DeliveryMapping> findAllByOrder_StoreId(Long storeId);
+
+    List<DeliveryMapping> findAllByDeliveryRider_Id(Long id);
 }

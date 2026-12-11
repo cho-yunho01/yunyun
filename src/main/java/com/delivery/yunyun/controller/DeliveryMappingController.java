@@ -21,8 +21,8 @@ public class DeliveryMappingController {
 
     // 1. 배달원의 현재 주문 정보
     @GetMapping("/order/info")
-    private ResponseEntity<OrderInfoResponse> getOrderInfo(@AuthenticationPrincipal DeliveryRider rider, @RequestBody Long orderId){
-        OrderInfoResponse response = deliveryMappingService.getOrderInfo(rider, orderId);
+    private ResponseEntity<List<OrderInfoResponse>> getOrderInfo(@AuthenticationPrincipal DeliveryRider rider, @RequestBody Long orderId){
+        List<OrderInfoResponse> response = deliveryMappingService.getOrderInfo(rider, orderId);
         return ResponseEntity.ok(response);
     }
 
