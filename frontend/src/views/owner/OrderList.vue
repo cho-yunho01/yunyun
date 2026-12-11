@@ -34,6 +34,7 @@ const pendingOrderRequest = async () => {
 let stompClient = null;
 
 onMounted(() => {
+    getDeliveryInfo();
     orderRequest();
     pendingOrderRequest();
 
@@ -68,6 +69,18 @@ onUnmounted(() => {
     if(stompClient)
     stompClient.deactivate();
 })
+    const getDeliveryInfo = async () => {
+        const url = `/mapping/owner/deliver/info`;
+        const response = await api.get(url);
+
+        const newList = response.data.filter(
+            newItem => !matchedOrder.value.some(
+                item => newItem.orderId === item.orderId
+            )
+        );
+
+        matchedOrder.value.push(...newList);
+    }
 
     const getNotifications = async (orderId) => {
         const url = `/order/get/${orderId}`;

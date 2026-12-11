@@ -69,8 +69,9 @@ const getNotifications = (request) => {
     }
 }
 
+// 배달 요청을 받을 경우
 const acceptDelivery = async(orderId) => {
-    const url = "/delivery/order/status"
+    const url = "/mapping/order/status"
     await api.post(url,{
         orderId : orderId,
         status : 'MATCHING'
