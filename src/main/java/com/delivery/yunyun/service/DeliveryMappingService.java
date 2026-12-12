@@ -11,7 +11,6 @@ import com.delivery.yunyun.error.ErrorCode;
 import com.delivery.yunyun.repository.DeliveryMappingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,7 +24,7 @@ public class DeliveryMappingService {
     private final StoreService storeService;
     private final SimpMessagingTemplate simpMessagingTemplate;
 
-    public List<OrderInfoResponse> getOrderInfo(DeliveryRider rider, Long orderId) {
+    public List<OrderInfoResponse> getOrderInfo(DeliveryRider rider) {
 
         List<DeliveryMapping> deliveryMappingList = deliveryMappingRepository.findAllByDeliveryRider_Id(rider.getId());
 
@@ -43,7 +42,7 @@ public class DeliveryMappingService {
 
                     return OrderInfoResponse.builder()
                             .storeName(storeName)
-                            .orderId(orderId)
+                            .orderId(order.getOrderId())
                             .totalPrice(order.getTotalPrice())
                             .infoList(deliveryOrderInfos)
                             .pickUp(mapping.getPickUp())
