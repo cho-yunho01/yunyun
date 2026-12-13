@@ -60,6 +60,19 @@ watch(deliveryStatus, async(status) => {
     } )
 })
 
+const getDelivery = async() => {
+    const url = "/mapping/order/info"
+    const response = await api.get(url);
+    const newDeliveryList = response.data.filter(
+        item => !delivery.value.some(
+            deliveryItem => item.orderId === deliveryItem.orderId
+        )
+    )
+    delivery.value.push(...newDeliveryList);
+    
+    }
+    
+
 const getNotifications = (request) => {
     if(request.type === 'DELIVERY'){
         newDeliveryResponse.value.push(request);
