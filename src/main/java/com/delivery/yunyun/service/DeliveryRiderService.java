@@ -3,11 +3,9 @@ package com.delivery.yunyun.service;
 import com.delivery.yunyun.config.security.JwtTokenProvider;
 import com.delivery.yunyun.domain.DeliveryRider;
 import com.delivery.yunyun.domain.Order;
-import com.delivery.yunyun.domain.OrderStatus;
 import com.delivery.yunyun.domain.RiderStatus;
 import com.delivery.yunyun.dto.request.deliveryRider.*;
 import com.delivery.yunyun.dto.response.LoginResponse;
-import com.delivery.yunyun.dto.response.deliveryRider.DeliveryInfoResponse;
 import com.delivery.yunyun.dto.response.deliveryRider.RiderInfoResponse;
 import com.delivery.yunyun.error.CustomException;
 import com.delivery.yunyun.error.ErrorCode;
@@ -30,7 +28,6 @@ public class DeliveryRiderService {
     private final JwtTokenProvider jwtTokenProvider;
     private final SimpMessagingTemplate simpMessagingTemplate;
     private final StoreService storeService;
-    private final DeliveryMappingService deliveryMappingService;
 
     public void deliverStatus(DeliveryRider rider, DeliverStatusRequest request) {
         if(request.deliveryStatus().equals("AVAILABLE")){
