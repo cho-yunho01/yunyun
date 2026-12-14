@@ -166,6 +166,8 @@ public class DeliveryMappingService {
 
         deliveryMapping.setPickUp(Boolean.TRUE);
 
+        deliveryMappingRepository.save(deliveryMapping);
+
 
         simpMessagingTemplate.convertAndSend("/topic/delivery/completed/"+deliveryMapping.getDeliveryRider().getId(),
                 DeliveryNotificationRequest.builder()
