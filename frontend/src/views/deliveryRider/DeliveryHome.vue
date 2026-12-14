@@ -21,6 +21,8 @@ const newPickUpResponse = ref([])
 const delivery = ref([]);
 
 onMounted(() => {
+    getDelivery();
+
     stompClient = new Client({
         webSocketFactory: () => {
             return new SockJS("http://localhost:8080/ws/delivery")
@@ -85,19 +87,12 @@ const getNotifications = (request) => {
 // 배달 요청을 받을 경우
 const acceptDelivery = async(orderId) => {
     const url = "/mapping/order/status"
-    await api.post(url,{
+    const response = await api.post(url,{
         orderId : orderId,
         status : 'MATCHING'
     })
 
-    const deliveryOrder = newDeliveryResponse.value.find(
-        order => order.orderId === orderId
-    )
-
-    delivery.value.push({
-        ...deliveryOrder,
-        pickUp : false
-    })
+    delivery.value.push(response.data)
 
     console.log(delivery.value);
 

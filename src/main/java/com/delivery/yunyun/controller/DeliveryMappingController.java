@@ -35,9 +35,9 @@ public class DeliveryMappingController {
 
     // 3. 주문상태 변화
     @PostMapping("/order/status")
-    public ResponseEntity<?> deliveryOrderStatus(@AuthenticationPrincipal DeliveryRider rider, @RequestBody DeliveryRequest request){
-        deliveryMappingService.deliveryOrderStatus(rider, request);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<OrderInfoResponse> deliveryOrderStatus(@AuthenticationPrincipal DeliveryRider rider, @RequestBody DeliveryRequest request){
+        OrderInfoResponse response = deliveryMappingService.deliveryOrderStatus(rider, request);
+        return ResponseEntity.ok(response);
     }
     // 4. 조리 중에서 조리 완료로 변환
     @PostMapping("/cooking")

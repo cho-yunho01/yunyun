@@ -68,7 +68,7 @@ public class DeliveryMappingService {
         ).toList();
     }
 
-    public void deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
+    public OrderInfoResponse deliveryOrderStatus(DeliveryRider rider, DeliveryRequest request) {
         // 조리 완료 후 픽업할 때
         if(request.status().equals("DELIVERING")){
             Order order = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
@@ -94,6 +94,7 @@ public class DeliveryMappingService {
                             .orderId(request.orderId())
                             .build()
             );
+            return null;
 
         }
         // 점주와 배달원 매칭작업할 때
@@ -108,6 +109,13 @@ public class DeliveryMappingService {
                     .pickUp(false)
                     .build();
 
+            List<OrderItem> orderItems = order.getOrderItemList();
+
+            List<DeliveryOrderInfo> deliveryOrderInfos =
+                    menuService.getOrderInfo(orderItems);
+
+            String storeName = storeService.getStoreName(order.getStoreId());
+
             deliveryMappingRepository.save(deliveryMapping);
 
             simpMessagingTemplate.convertAndSend(
@@ -118,6 +126,13 @@ public class DeliveryMappingService {
                             .orderId(request.orderId())
                             .build()
             );
+            return OrderInfoResponse.builder()
+                    .storeName(storeName)
+                    .orderId(order.getOrderId())
+                    .totalPrice(order.getTotalPrice())
+                    .infoList(deliveryOrderInfos)
+                    .pickUp(Boolean.FALSE)
+                    .build();
         }
         // 배달 중에서 배달 완료로 바꿀 때
         else{
@@ -138,6 +153,7 @@ public class DeliveryMappingService {
             deliveryMappingRepository.save(deliveryMapping);
 
         }
+        return null;
     }
 
     public void completeCooking(Owner owner, Long orderId) {
