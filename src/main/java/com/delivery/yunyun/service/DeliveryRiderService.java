@@ -105,10 +105,5 @@ public class DeliveryRiderService {
                                         .build()));
     }
 
-    public DeliveryRider getDeliveryByOrderId(Long orderId){
-        DeliveryRider rider = deliveryRiderRepository.findByOrderId(orderId)
-                .orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
-        return rider;
-    }
 
 }

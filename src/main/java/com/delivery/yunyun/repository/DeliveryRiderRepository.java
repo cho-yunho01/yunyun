@@ -14,5 +14,4 @@ public interface DeliveryRiderRepository extends JpaRepository<DeliveryRider, Lo
     Optional<DeliveryRider> findByUserId(String username);
     List<DeliveryRider> findAllByStatus(RiderStatus status);
 
-    Optional<DeliveryRider> findByOrderId(Long orderId);
 }
