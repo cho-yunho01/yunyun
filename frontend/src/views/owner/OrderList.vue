@@ -126,10 +126,8 @@ onUnmounted(() => {
     }
 
     const complete = async(orderId) => {
-        const url = "/mapping/cooking"
-        await api.post(url, {
-            orderId : orderId
-        })
+        const url = `/mapping/cooking/${orderId}`
+        await api.post(url)
     }
 
 </script>
