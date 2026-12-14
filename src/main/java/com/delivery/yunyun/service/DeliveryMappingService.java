@@ -22,6 +22,7 @@ public class DeliveryMappingService {
     private final DeliveryMappingRepository deliveryMappingRepository;
     private final MenuService menuService;
     private final StoreService storeService;
+    private final OrderService orderService;
     private final SimpMessagingTemplate simpMessagingTemplate;
 
     public List<OrderInfoResponse> getOrderInfo(DeliveryRider rider) {
@@ -99,9 +100,7 @@ public class DeliveryMappingService {
         }
         // 점주와 배달원 매칭작업할 때
         else if (request.status().equals("MATCHING")) {
-            Order order = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
-                    .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND))
-                    .getOrder();
+            Order order = orderService.getOrderEntity(request.orderId());
 
             DeliveryMapping deliveryMapping = DeliveryMapping.builder()
                     .deliveryRider(rider)

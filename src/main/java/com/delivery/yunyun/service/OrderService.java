@@ -285,5 +285,10 @@ public class OrderService {
 
     }
 
+    public Order getOrderEntity(Long orderId){
+        return orderRepository.findById(orderId)
+                .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
+    }
+
 
 }
