@@ -7,7 +7,7 @@ import { onMounted, onUnmounted } from 'vue';
 import SockJS from 'sockjs-client';
 import DeliveryNotification from '@/components/DeliveryNotification.vue';
 
-const deliveryStatus = ref('INACTIVE');
+const deliveryStatus = ref('AVAILABLE');
 const id = localStorage.getItem("id");
 let stompClient = null;
 
@@ -247,7 +247,6 @@ const close = (orderId) => {
 .status-wrapper {
     position: relative;
     width: 150px;
-    border : 2px black solid;
 }
 
 .status-select {
