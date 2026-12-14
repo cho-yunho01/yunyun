@@ -77,12 +77,10 @@ public class MenuService {
                 ));
         // 변환
         return orderItems.stream()
-                .map(item -> {
-                    return DeliveryOrderInfo.builder()
-                            .menuName(menuMap.get(item.getMenuId()).getName())
-                            .quantity(item.getQuantity())
-                            .build();
-                })
+                .map(item -> DeliveryOrderInfo.builder()
+                        .menuName(menuMap.get(item.getMenuId()).getName())
+                        .quantity(item.getQuantity())
+                        .build())
                 .toList();
     }
 }
