@@ -111,6 +111,16 @@ const close = (orderId) => {
     newPickUpResponse.value = newPickUpResponse.value.filter(
         order => order.orderId !== orderId
     )
+    const order = delivery.value.find(
+        item => item.orderId === orderId
+    )
+    console.log(order);
+
+    if(order){
+        order.pickUp = true;
+    }
+
+    
 }
 
 </script>
@@ -133,7 +143,7 @@ const close = (orderId) => {
         :key = "value.orderId"
         :delivery="value"
         header="음식 조리가 완료되었습니다."
-        :buttons="PickUp"
+        buttons="PickUp"
         @close="close"/>
     </div>
 
