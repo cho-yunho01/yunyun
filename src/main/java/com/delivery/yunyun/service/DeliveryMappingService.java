@@ -157,7 +157,7 @@ public class DeliveryMappingService {
 
     public void completeCooking(Owner owner, Long orderId) {
         System.out.println("completeCooking 들어옴");
-        DeliveryMapping deliveryMapping = deliveryMappingRepository.findById(orderId)
+        DeliveryMapping deliveryMapping = deliveryMappingRepository.findByOrder_OrderId(orderId)
                 .orElseThrow(() -> new CustomException(ErrorCode.DELIVERY_MAPPING_NOT_FOUND));
 
         Order order = deliveryMapping.getOrder();
