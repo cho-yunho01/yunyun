@@ -32,6 +32,7 @@ public class Order {
     private Long storeId;
 
     @Enumerated(EnumType.STRING)
+    @Column(length = 30)
     private OrderStatus orderStatus;
 
     private BigDecimal totalPrice;
