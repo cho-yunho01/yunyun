@@ -94,7 +94,7 @@ const acceptDelivery = async(orderId) => {
 
     delivery.value.push(response.data)
 
-    console.log(delivery.value);
+    console.log(response.data);
 
     newDeliveryResponse.value = newDeliveryResponse.value.filter(
         order => order.orderId !== orderId
@@ -181,7 +181,7 @@ const close = (orderId) => {
                         <strong>#{{ value.orderId }}</strong>
                     </div>
 
-                    <div class = "menu-info" v-for="menu in value"
+                    <div class = "menu-info" v-for="menu in value.infoList"
                         :key ="menu.orderId">
                          메뉴 : {{ menu.menuName}}
                          수량 : {{ menu.quantity }}
