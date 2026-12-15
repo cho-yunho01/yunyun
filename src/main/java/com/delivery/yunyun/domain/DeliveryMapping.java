@@ -22,9 +22,6 @@ public class DeliveryMapping {
     @ManyToOne(fetch = FetchType.LAZY)
     private  Order order;
 
-    private Boolean pickUp;
-
-//    아직 Enum값으론 안 해도 괜찮을 듯
-//    @Enumerated(EnumType.STRING)
-//    private MatchingStatus matchingStatus;
+    @Enumerated(EnumType.STRING)
+    private MatchingStatus matchingStatus;
 }
