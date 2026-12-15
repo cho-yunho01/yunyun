@@ -1,5 +1,6 @@
 package com.delivery.yunyun.dto.response.deliveryRider;
 
+import com.delivery.yunyun.domain.MatchingStatus;
 import lombok.Builder;
 
 import java.math.BigDecimal;
@@ -11,6 +12,6 @@ public record OrderInfoResponse(
         Long orderId,
         BigDecimal totalPrice,
         List<DeliveryOrderInfo> infoList,
-        Boolean pickUp
+        MatchingStatus matchingStatus
 ) {
 }
