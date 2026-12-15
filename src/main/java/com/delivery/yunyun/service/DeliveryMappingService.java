@@ -46,7 +46,7 @@ public class DeliveryMappingService {
                             .orderId(order.getOrderId())
                             .totalPrice(order.getTotalPrice())
                             .infoList(deliveryOrderInfos)
-                            .pickUp(mapping.getPickUp())
+                            .matchingStatus(mapping.getMatchingStatus())
                             .build();
                 }
         ).toList();
@@ -82,19 +82,12 @@ public class DeliveryMappingService {
             DeliveryMapping deliveryMapping = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
                             .orElseThrow(() -> new CustomException(ErrorCode.DELIVERY_MAPPING_NOT_FOUND));
 
+            deliveryMapping.setMatchingStatus(MatchingStatus.DELIVERED);
             deliveryMapping.setOrder(order);
             deliveryMapping.setDeliveryRider(rider);
 
             deliveryMappingRepository.save(deliveryMapping);
 
-            simpMessagingTemplate.convertAndSend(
-                    "/topic/owner/delivery/"+storeService.getOwnerId(order.getStoreId()),
-                    DeliveryInfoResponse.builder()
-                            .name(rider.getName())
-                            .phoneNumber(rider.getPhoneNumber())
-                            .orderId(request.orderId())
-                            .build()
-            );
             return null;
 
         }
@@ -105,7 +98,7 @@ public class DeliveryMappingService {
             DeliveryMapping deliveryMapping = DeliveryMapping.builder()
                     .deliveryRider(rider)
                     .order(order)
-                    .pickUp(false)
+                    .matchingStatus(MatchingStatus.WAITING)
                     .build();
 
             List<OrderItem> orderItems = order.getOrderItemList();
@@ -130,7 +123,7 @@ public class DeliveryMappingService {
                     .orderId(order.getOrderId())
                     .totalPrice(order.getTotalPrice())
                     .infoList(deliveryOrderInfos)
-                    .pickUp(Boolean.FALSE)
+                    .matchingStatus(deliveryMapping.getMatchingStatus())
                     .build();
         }
         // 배달 중에서 배달 완료로 바꿀 때
@@ -164,7 +157,7 @@ public class DeliveryMappingService {
 
         order.setOrderStatus(OrderStatus.COOKING_COMPLETED);
 
-        deliveryMapping.setPickUp(Boolean.TRUE);
+        deliveryMapping.setMatchingStatus(MatchingStatus.PICKED_UP);
 
         deliveryMappingRepository.save(deliveryMapping);
 
