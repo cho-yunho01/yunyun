@@ -24,9 +24,45 @@ const cancel = () => {
 </script>
 
 <template>
-    <div v-for="order in orderList">
-        <OrderInfo :order="order" 
-        button="CUSTOMER" 
-        @cancel="cancel"/>
+    <div class = "page">
+        <div class ="container">
+            <div class = "body">
+                <div v-for="order in orderList" class = 'item'>
+                    <OrderInfo :order="order" 
+                        button="CUSTOMER" 
+                        @cancel="cancel"
+                        class = "item"
+                        />
+                </div>
+            </div>
+        </div>
     </div>
 </template>
+
+<style scoped>
+.page{
+    display : flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.container{
+    width : 800px;
+    height: 1000px;
+    border : black 2px solid;
+    
+}
+
+.body{
+    display: flex;
+    flex-direction : row;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+}
+
+.item{
+    margin:10px;
+}
+</style>
