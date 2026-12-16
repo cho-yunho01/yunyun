@@ -46,6 +46,7 @@ public class DeliveryMappingService {
                             .orderId(order.getOrderId())
                             .totalPrice(order.getTotalPrice())
                             .infoList(deliveryOrderInfos)
+                            .orderStatus(order.getOrderStatus())
                             .matchingStatus(mapping.getMatchingStatus())
                             .build();
                 }
@@ -123,6 +124,7 @@ public class DeliveryMappingService {
                     .orderId(order.getOrderId())
                     .totalPrice(order.getTotalPrice())
                     .infoList(deliveryOrderInfos)
+                    .orderStatus(order.getOrderStatus())
                     .matchingStatus(deliveryMapping.getMatchingStatus())
                     .build();
         }
