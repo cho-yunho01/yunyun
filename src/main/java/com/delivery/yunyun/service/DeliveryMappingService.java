@@ -135,12 +135,15 @@ public class DeliveryMappingService {
                     .getOrder();
 
             order.setOrderStatus(OrderStatus.DELIVERED);
+
+            // 라이더 상태값에 대해 고민해보기
             rider.setStatus(RiderStatus.AVAILABLE);
 
             // 일단 매칭기록은 삭제하지 않는 방향으로 설정 나중에 기록으로 찾아봐야 하기 때문
             DeliveryMapping deliveryMapping = deliveryMappingRepository.findByOrder_OrderId(request.orderId())
                     .orElseThrow(() -> new CustomException(ErrorCode.DELIVERY_MAPPING_NOT_FOUND));
 
+            deliveryMapping.setMatchingStatus(MatchingStatus.DELIVERED);
             deliveryMapping.setOrder(order);
             deliveryMapping.setDeliveryRider(rider);
 
