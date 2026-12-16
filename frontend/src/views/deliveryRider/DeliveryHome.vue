@@ -123,6 +123,22 @@ const close = (orderId) => {
     
 }
 
+const delivering = async(orderId) => {
+    const url = `/mapping/order/status`
+    const response = api.post(url,{
+        orderId : orderId,
+        status : 'DELIVERING'
+    })
+}
+
+const delivered = async(orderId) => {
+    const url = `/mapping/order/status`
+    api.post(url, {
+        orderId : orderId,
+        status : 'DELIVERED'
+    })
+}
+
 </script>
 
 <template>
@@ -202,32 +218,46 @@ const close = (orderId) => {
                     </div>
 
                     <div class="pickup-info">
-                        <div v-if="value.pickUp">
+                        <div v-if="value.orderStatus === 'COOKING_COMPLETED'">
                             <span class="pickup-complete">
-                                픽업 완료
+                                음식 조리 완료
+                            </span>
+                        </div>
+
+                        <div v-else-if="value.orderStatus === 'COOKING'">
+                            <span class="pickup-waiting">
+                                음식 조리 중
                             </span>
                         </div>
 
                         <div v-else>
-                            <span class="pickup-waiting">
-                                음식 조리 중
+                            <span class="delivering">
+                                배달 중
                             </span>
                         </div>
                     </div>
 
                     <button
-                        v-if="value.pickUp"
+                        v-if="value.orderStatus === 'COOKING_COMPLETED'"
                         class="pickup-activate"
+                        @click="delivering(value.orderId)"
                     >
                         픽업 완료!
                     </button>
 
                     <button
-                        v-else
+                        v-else-if ="value.orderStatus === 'COOKING'"
                         class="pickup-disabled"
                         disabled
                     >
                         픽업 대기 중
+                    </button>
+
+                    <button
+                        v-else
+                        class = "delivered"
+                        @click="delivered(value.orderId)">
+                        배달 완료
                     </button>
                 </div>
             </div>
@@ -405,6 +435,11 @@ const close = (orderId) => {
     font-weight: 700;
 }
 
+.delivering{
+    color : gray;
+    font-weight: 700;
+}
+
 .pickup-activate,
 .pickup-disabled {
     width: 100%;
@@ -460,5 +495,30 @@ const close = (orderId) => {
     font-size: 17px;
     font-weight: 700;
     color: #2563EB;
+}
+
+.delivered {
+    width: 100%;
+    padding: 12px;
+
+    background-color: #DCFCE7;
+    color: #15803D;
+
+    border: 1px solid #BBF7D0;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+
+    cursor: pointer;
+}
+
+.delivered:hover {
+    background-color: #DCFCE7;
+}
+
+.delivered:active{
+    transform: scale(0.96);
 }
 </style>
