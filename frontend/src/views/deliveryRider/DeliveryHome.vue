@@ -162,6 +162,11 @@ const result = async(value) => {
         orderId : selectedOrderId.value,
         status : 'DELIVERED'
         })
+
+        delivery.value = delivery.value.filter(
+            item => item.orderId !== selectedOrderId.value
+        )
+        
         action.value = false;
         selectedOrderId.value = null;
     }
