@@ -129,6 +129,14 @@ const delivering = async(orderId) => {
         orderId : orderId,
         status : 'DELIVERING'
     })
+
+    const updateDelivery = delivery.value.find(
+        delivery => delivery.orderId === orderId
+    )
+
+    console.log(updateDelivery);
+
+    updateDelivery.orderStatus = 'DELIVERING';
 }
 
 const delivered = async(orderId) => {
