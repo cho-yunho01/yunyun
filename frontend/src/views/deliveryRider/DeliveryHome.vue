@@ -6,10 +6,15 @@ import { Client } from '@stomp/stompjs';
 import { onMounted, onUnmounted } from 'vue';
 import SockJS from 'sockjs-client';
 import DeliveryNotification from '@/components/DeliveryNotification.vue';
+import Action from '@/components/common/Action.vue';
 
 const deliveryStatus = ref('AVAILABLE');
 const id = localStorage.getItem("id");
 let stompClient = null;
+
+const action = ref(false);
+
+const selectedOrderId = ref(null);
 
 // 새로운 주문 배열
 const newDeliveryResponse = ref([]);
@@ -101,12 +106,14 @@ const acceptDelivery = async(orderId) => {
     )
 }
 
+// 배달 요청 취소할 경우
 const cancelDelivery = async(orderId) => {
     newDeliveryResponse.value = newDeliveryResponse.value.filter(
         order => order.orderId !== orderId
     )
 }
 
+// 픽업 창닫기인대 수정 필요
 const close = (orderId) => {
     newPickUpResponse.value = newPickUpResponse.value.filter(
         order => order.orderId !== orderId
@@ -123,6 +130,7 @@ const close = (orderId) => {
     
 }
 
+// 픽업 완료 메소드
 const delivering = async(orderId) => {
     const url = `/mapping/order/status`
     const response = api.post(url,{
@@ -139,12 +147,29 @@ const delivering = async(orderId) => {
     updateDelivery.orderStatus = 'DELIVERING';
 }
 
-const delivered = async(orderId) => {
+// 배달 완료 메소드
+
+const delivered = (orderId) => {
+    action.value = true;
+    selectedOrderId.value = orderId;
+}
+
+const result = async(value) => {
     const url = `/mapping/order/status`
-    api.post(url, {
-        orderId : orderId,
+    if(value){
+        console.log('배달 완료!');
+        api.post(url, {
+        orderId : selectedOrderId.value,
         status : 'DELIVERED'
-    })
+        })
+        action.value = false;
+        selectedOrderId.value = null;
+    }
+    else{
+        console.log('배달완료 취소!')
+        action.value = false;
+        selectedOrderId.value = null;
+    }
 }
 
 </script>
@@ -271,7 +296,10 @@ const delivered = async(orderId) => {
             </div>
         </div>
     </div>
-
+    <div v-if="action">
+        <Action message="배달을 완료하겠습니까?" resultTrue ="확인" resultFalse="취소"
+        @result="result" />
+    </div>
 </template>
 
 <style scoped>
