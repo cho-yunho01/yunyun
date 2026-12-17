@@ -30,7 +30,9 @@ public class DeliveryMappingService {
         List<DeliveryMapping> deliveryMappingList = deliveryMappingRepository.findAllByDeliveryRider_Id(rider.getId());
 
         // 나중에 성능 따져봤을 때 고려해보기
-        return deliveryMappingList.stream().map(
+        return deliveryMappingList.stream()
+                .filter(mapping -> mapping.getOrder().getOrderStatus() != OrderStatus.DELIVERED)
+                .map(
                 mapping -> {
                     Order order = mapping.getOrder();
 
