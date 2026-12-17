@@ -124,7 +124,7 @@ const close = (orderId) => {
     console.log(order);
 
     if(order){
-        order.pickUp = true;
+        order.orderStatus = 'COOKING_COMPLETED';
     }
 
     
@@ -166,7 +166,7 @@ const result = async(value) => {
         delivery.value = delivery.value.filter(
             item => item.orderId !== selectedOrderId.value
         )
-        
+
         action.value = false;
         selectedOrderId.value = null;
     }
