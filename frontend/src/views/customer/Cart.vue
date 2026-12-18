@@ -12,6 +12,8 @@ const updateStauts = ref(false);
 
 const updateCart = ref();
 
+// 1. 주문 시 주문 한 메뉴 바로 삭제하기
+
 const openUpdate = (cart) => {
     updateCart.value = cart;
     updateStauts.value = true;
