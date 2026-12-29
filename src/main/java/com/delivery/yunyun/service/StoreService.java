@@ -41,10 +41,8 @@ public class StoreService {
     }
 
     public List<StoreMenuListResponse> getMenus(Owner owner) {
-        System.out.println("Owner 확인: " + owner.getName());
         Long storeId = owner.getStoreId();
-        System.out.println("매장 ID 확인:"+ storeId);
-        Store store = storeRepository.findById(storeId).orElseThrow(() -> new RuntimeException("해당 가게를 찾지 못 했습니다."));
+        Store store = storeRepository.findById(storeId).orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND));
 
         List<Menu> menuList = store.getMenuList();
 
@@ -119,7 +117,7 @@ public class StoreService {
 
     public List<StoreMenuListResponse> getMenusByCustomer(Long storeId) {
         Store store = storeRepository.findById(storeId)
-                .orElseThrow(() -> new RuntimeException("해당 매장이 존재하지 않습니다."));
+                .orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND));
 
         List<Menu> menuList = store.getMenuList();
 
