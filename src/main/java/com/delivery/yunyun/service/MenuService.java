@@ -26,7 +26,6 @@ public class MenuService {
     private final OwnerRepository ownerRepository;
 
     public void createMenu(Owner owner, MenuRequest request) {
-        System.out.println(owner.getOwnerId()+"입니다.");
         Store store = storeRepository.findById(owner.getStoreId())
                 .orElseThrow(() -> new CustomException(ErrorCode.STORE_NOT_FOUND)); // 상점이 존재하지 않음
         Menu menu = Menu.builder()

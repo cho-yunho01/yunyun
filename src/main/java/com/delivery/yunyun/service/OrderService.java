@@ -32,7 +32,6 @@ public class OrderService {
     private final MenuService menuService;
 
     public void createOrder(Customer customer, OrderItemListRequest request) {
-        System.out.println("OrderItemListRequest의 값: "+request);
 
         if(customer.getBalance().compareTo(request.totalPrice()) < 0){
             throw new CustomException(ErrorCode.INSUFFICIENT_BALANCE);
@@ -121,7 +120,6 @@ public class OrderService {
     }
 
     public void acceptOrder(Long orderId) {
-        System.out.println("acceptOrder 진입 성공");
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new CustomException(ErrorCode.ORDER_NOT_FOUND));
 
